@@ -12,6 +12,7 @@
             --gris-claro: #f4f6f8;
             --texto: #333;
             --blanco: #ffffff;
+            --azul-borde: #1e88e5;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
@@ -38,14 +39,17 @@
         .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
         .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
-        /* Estilos nuevos para la zona de práctica y evaluación */
-        .seccion-practica { background: #e3f2fd; padding: 25px; border-radius: 8px; margin-top: 30px; border-left: 5px solid #1e88e5; text-align: center; }
-        .seccion-practica h3 { color: #0d47a1; margin-top: 0; }
-        .btn-practica { background: #1e88e5; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; margin-top: 10px; transition: background 0.3s; }
+        /* Sección de Práctica */
+        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
+        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
         .btn-practica:hover { background: #1565c0; }
 
-        .seccion-evaluacion { background: #ffebee; padding: 25px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
-        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; }
+        /* Sección de Evaluación */
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
 
         .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
         .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
@@ -106,21 +110,18 @@
 
             <hr style="margin: 30px 0; border: 1px solid #eee;">
 
-            <!-- ZONA DE PRÁCTICA -->
+            <!-- BOTÓN HACIA LA PÁGINA DE PRÁCTICA -->
             <div class="seccion-practica">
-                <h3>🎮 Repaso Interactivo (Práctica)</h3>
-                <p>Antes de la evaluación final, te invitamos a practicar con estas preguntas. No tienen nota y puedes intentarlo las veces que quieras.</p>
-                <!-- AQUÍ PEGARÁS EL ENLACE DE TU FORMULARIO DE PRÁCTICA -->
-                <a href="AQUI_PEGAREMOS_EL_ENLACE_DEL_REPASO" class="btn-practica" target="_blank">Comenzar el Repaso</a>
+                <h3>🎮 Pon a prueba tus conocimientos</h3>
+                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva. No tiene nota y puedes repetirla las veces que quieras.</p>
+                <a href="practica-1.html" class="btn-practica">Ir a la Práctica del Módulo 1</a>
             </div>
 
-            <!-- ZONA DE EVALUACIÓN OFICIAL -->
+            <!-- BOTÓN HACIA LA EVALUACIÓN OFICIAL -->
             <div class="seccion-evaluacion">
                 <h3>📝 Evaluación del Módulo (Calificable)</h3>
                 <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación. Esta sí registra tu nota.</p>
-                <p style="margin-top: 20px;">
-                    <a href="https://forms.gle/omk7u5JWrLGrFLds5" class="btn" target="_blank" style="font-size: 1.2rem; padding: 15px 40px;">Ir a la Evaluación Oficial</a>
-                </p>
+                <a href="https://forms.gle/omk7u5JWrLGrFLds5" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
             </div>
 
             <div class="botones-nav">

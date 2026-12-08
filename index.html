@@ -66,7 +66,7 @@
         footer strong { color: var(--blanco); }
     </style>
 
-    <script src="js/firebase-progress.js"></script>
+    <script type="module" src="js/firebase-progress.js"></script>
 
     <script data-goatcounter="https://telematicabolivar.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
@@ -123,13 +123,21 @@
         <h2 class="titulo-seccion">Módulos del Curso</h2>
         
         <section class="grid-modulos">
+            <!-- Módulo 1 -->
             <a href="modulo-1.html" class="tarjeta-modulo" data-modulo="1">
                 <span class="check">✓</span>
                 <span class="numero">1</span>
                 <h3>Fundamentos de las Telecomunicaciones</h3>
                 <p>El rol del voluntario, sobrecarga de sistemas y los límites de la actuación.</p>
             </a>
-            <!-- Aquí irás agregando los demás módulos copiando el bloque de arriba -->
+
+            <!-- Módulo 2 -->
+            <a href="modulo-2.html" class="tarjeta-modulo" data-modulo="2">
+                <span class="check">✓</span>
+                <span class="numero">2</span>
+                <h3>Relación con Agencias y Organismos</h3>
+                <p>Sistemas de radio gubernamentales, troncales y la actitud profesional.</p>
+            </a>
         </section>
 
         <section class="progreso">
@@ -137,7 +145,7 @@
             <div class="barra-progreso">
                 <div id="barraRelleno" class="barra-relleno">0%</div>
             </div>
-            <p class="detalle" id="detalleProgreso">0 de 1 módulos completados</p>
+            <p class="detalle" id="detalleProgreso">0 de 2 módulos completados</p>
         </section>
 
     </main>
@@ -190,7 +198,7 @@
         async function actualizarProgreso() {
             const datos = await leerProgreso();
             const completados = contarModulosCompletados(datos);
-            const total = 1; 
+            const total = 2; // Actualizado a 2 módulos
             const porcentaje = Math.round((completados / total) * 100);
 
             const barra = document.getElementById('barraRelleno');

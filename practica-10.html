@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Módulo 10 | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --verde-claro: #e8f5e9;
+            --rojo-claro: #ffebee;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-fondo: #e3f2fd;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .contenido { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); }
+        .contenido h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; text-align: center; }
+        .contenido p { margin-bottom: 25px; font-size: 1.1rem; text-align: center; color: #555; }
+
+        .quiz-container { background: var(--azul-fondo); border-left: 5px solid var(--azul-borde); border-radius: 8px; padding: 30px; margin-top: 20px; }
+        .quiz-pregunta { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: #0d47a1; }
+        .quiz-opciones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        
+        .quiz-boton { background: var(--blanco); border: 2px solid #90caf9; padding: 15px 20px; border-radius: 6px; font-size: 1.1rem; cursor: pointer; text-align: left; transition: all 0.2s; font-family: inherit; color: #333; }
+        .quiz-boton:hover { background: #f0f0f0; border-color: #64b5f6; }
+        
+        .quiz-boton.correcta { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); font-weight: bold; }
+        .quiz-boton.incorrecta { background: var(--rojo-claro); border-color: var(--rojo-cr); color: var(--rojo-cr); font-weight: bold; }
+        
+        .quiz-feedback { font-size: 1.1rem; font-weight: bold; margin-top: 15px; display: none; padding: 10px; border-radius: 6px; }
+        
+        .btn-siguiente-pregunta, .btn-revelar { background: var(--azul-borde); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-family: inherit; font-weight: bold; transition: background 0.3s; }
+        .btn-siguiente-pregunta:hover, .btn-revelar:hover { background: #1565c0; }
+        
+        .controles-quiz { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        
+        .botones-nav { display: flex; justify-content: center; margin-top: 40px; gap: 20px; flex-wrap: wrap; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; text-align: center; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-azul { background: var(--azul-borde); }
+        .btn-azul:hover { background: #1565c0; }
+
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido">
+            <h2>Práctica del Módulo 10</h2>
+            <p>Pon a prueba lo que has aprendido sobre operaciones, logística y seguridad. <br><em>(Las preguntas y opciones cambian de orden cada vez que entras).</em></p>
+            
+            <div class="quiz-container" id="quiz-container">
+                <!-- El JavaScript llenará esto automáticamente -->
+            </div>
+
+            <div class="botones-nav">
+                <a href="modulo-10.html" class="btn btn-azul">⬅️ Volver a la Teoría</a>
+                <a href="#" class="btn" target="_blank">Ir a la Evaluación Oficial ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+    </footer>
+
+    <script>
+        let preguntasOriginales = [
+            {
+                pregunta: "¿Por qué son importantes los relevos y el descanso durante una emergencia larga?",
+                opciones: [
+                    "Para que todos tengan la oportunidad de hablar por radio.", 
+                    "Porque el cansancio provoca errores y enfermedades, afectando la operación.", 
+                    "Porque las radios se calientan si se usan mucho tiempo."
+                ],
+                correcta: 1 
+            },
+            {
+                pregunta: "¿Cuál es tu prioridad número uno en el sitio de la emergencia?",
+                opciones: [
+                    "Tu propia seguridad personal.", 
+                    "Instalar la antena más rápido que los demás.", 
+                    "Llegar al epicentro del desastre."
+                ],
+                correcta: 0 
+            },
+            {
+                pregunta: "Si vas a estar en una zona de escombros o con mucho polvo, ¿qué debes usar?",
+                opciones: [
+                    "Traje de baño.", 
+                    "Equipo de Protección Personal (casco, botas, tapabocas).", 
+                    "Solo una camiseta de la Cruz Roja."
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué es el 'Debriefing' al finalizar una operación?",
+                opciones: [
+                    "Una reunión para buscar culpables de los errores.", 
+                    "Una crítica constructiva para analizar qué funcionó y qué se puede mejorar.", 
+                    "Una fiesta para celebrar que sobrevivimos."
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué debes hacer antes de retirarte a descansar o al terminar tu turno?",
+                opciones: [
+                    "Apagar la radio e irte sin avisar.", 
+                    "Avisar a la Estación Control, entregar el turno y actualizar a tu reemplazo.", 
+                    "Dejar el micrófono abierto."
+                ],
+                correcta: 1
+            }
+        ];
+
+        let preguntas = [];
+        let indicePregunta = 0;
+        const contenedor = document.getElementById('quiz-container');
+
+        function mezclarArreglo(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function prepararCuestionario() {
+            preguntas = mezclarArreglo([...preguntasOriginales]);
+
+            preguntas = preguntas.map(p => {
+                let opcionesOriginales = [...p.opciones];
+                let textoCorrecto = opcionesOriginales[p.correcta];
+                
+                let opcionesMezcladas = mezclarArreglo(opcionesOriginales);
+                let nuevoIndiceCorrecto = opcionesMezcladas.indexOf(textoCorrecto);
+
+                return {
+                    pregunta: p.pregunta,
+                    opciones: opcionesMezcladas,
+                    correcta: nuevoIndiceCorrecto
+                };
+            });
+        }
+
+        function cargarPregunta() {
+            if (indicePregunta >= preguntas.length) {
+                contenedor.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h3 style="color: var(--verde); font-size: 1.5rem; margin-bottom: 10px;">🎉 ¡Felicidades! Has completado la práctica.</h3>
+                        <p style="margin-bottom: 20px;">Ahora estás listo para presentar la evaluación oficial del Módulo 10.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const p = preguntas[indicePregunta];
+            contenedor.innerHTML = `
+                <div class="quiz-pregunta">${indicePregunta + 1}. ${p.pregunta}</div>
+                <div class="quiz-opciones" id="opciones-container">
+                    ${p.opciones.map((opcion, index) => `
+                        <button class="quiz-boton" onclick="verificarRespuesta(${index})">${opcion}</button>
+                    `).join('')}
+                </div>
+                <div class="quiz-feedback" id="feedback"></div>
+                <div class="controles-quiz">
+                    <button class="btn-revelar" id="btn-revelar" onclick="revelarRespuesta()" style="display: none;">👁️ Revelar Respuesta</button>
+                    <button class="btn-siguiente-pregunta" id="btn-siguiente" onclick="siguientePregunta()" style="display: none;">Siguiente Pregunta ➡️</button>
+                </div>
+            `;
+        }
+
+        function verificarRespuesta(seleccionada) {
+            const p = preguntas[indicePregunta];
+            const botones = document.querySelectorAll('.quiz-boton');
+            const feedback = document.getElementById('feedback');
+            
+            botones.forEach(b => b.disabled = true);
+
+            if (seleccionada === p.correcta) {
+                botones[seleccionada].classList.add('correcta');
+                feedback.innerHTML = "✅ ¡Respuesta Correcta!";
+                feedback.style.color = "var(--verde)";
+            } else {
+                botones[seleccionada].classList.add('incorrecta');
+                botones[p.correcta].classList.add('correcta');
+                feedback.innerHTML = "❌ Respuesta Incorrecta. La correcta está en verde.";
+                feedback.style.color = "var(--rojo-cr)";
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('btn-siguiente').style.display = 'inline-block';
+            document.getElementById('btn-revelar').style.display = 'none';
+        }
+
+        function revelarRespuesta() {
+            const p = preguntas[indicePregunta];
+            const botones = document.querySelectorAll('.quiz-boton');
+            const feedback = document.getElementById('feedback');
+            
+            botones.forEach(b => b.disabled = true);
+            botones[p.correcta].classList.add('correcta');
+            
+            feedback.innerHTML = "👁️ Esta es la respuesta correcta.";
+            feedback.style.color = "var(--azul-borde)";
+            feedback.style.display = 'block';
+            
+            document.getElementById('btn-siguiente').style.display = 'inline-block';
+            document.getElementById('btn-revelar').style.display = 'none';
+        }
+
+        function siguientePregunta() {
+            indicePregunta++;
+            cargarPregunta();
+        }
+
+        window.onload = () => {
+            prepararCuestionario();
+            cargarPregunta();
+        };
+    </script>
+
+</body>
+</html>

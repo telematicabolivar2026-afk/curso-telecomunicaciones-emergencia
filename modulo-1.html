@@ -39,8 +39,8 @@
         .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
         .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
-        /* Reproductor de Audio */
-        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        /* Reproductor de Audio (Ahora abajo) */
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
         .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
         .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
 
@@ -86,15 +86,6 @@
             <h2>Módulo 1: Fundamentos de las Telecomunicaciones de Emergencia</h2>
             <p><strong>Carga horaria estimada:</strong> 4 horas</p>
 
-            <!-- REPRODUCTOR DE AUDIO -->
-            <div class="reproductor-audio">
-                <h4>🎧 Escucha la introducción de este módulo</h4>
-                <audio controls>
-                    <source src="audio/audio-modulo1.mp3" type="audio/mpeg">
-                    Tu navegador no soporta la reproducción de audio.
-                </audio>
-            </div>
-
             <div class="caja-objetivos">
                 <h3>🎯 Objetivos del Módulo</h3>
                 <ul>
@@ -123,6 +114,15 @@
             <p>Tu trabajo es <strong>comunicar</strong>. Si la agencia te pide entregar una lista y la radio falla, usa el teléfono, el fax o señales de humo si es necesario. Lo importante es que el mensaje llegue.</p>
 
             <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+            <!-- REPRODUCTOR DE AUDIO MOVIDO AQUÍ -->
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el resumen de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo1.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
 
             <!-- BOTÓN HACIA LA PÁGINA DE PRÁCTICA -->
             <div class="seccion-practica">

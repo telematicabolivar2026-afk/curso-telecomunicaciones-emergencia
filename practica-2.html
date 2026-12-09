@@ -28,13 +28,10 @@
         .header-titulo p { font-size: 0.9rem; color: #666; }
         
         .contenedor { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        
-        /* Contenedor principal */
         .contenido { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); }
         .contenido h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; text-align: center; }
         .contenido p { margin-bottom: 25px; font-size: 1.1rem; text-align: center; color: #555; }
 
-        /* --- CAJA DEL CUESTIONARIO (FONDO AZULITO) --- */
         .quiz-container { background: var(--azul-fondo); border-left: 5px solid var(--azul-borde); border-radius: 8px; padding: 30px; margin-top: 20px; }
         .quiz-pregunta { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: #0d47a1; }
         .quiz-opciones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
@@ -42,7 +39,6 @@
         .quiz-boton { background: var(--blanco); border: 2px solid #90caf9; padding: 15px 20px; border-radius: 6px; font-size: 1.1rem; cursor: pointer; text-align: left; transition: all 0.2s; font-family: inherit; color: #333; }
         .quiz-boton:hover { background: #f0f0f0; border-color: #64b5f6; }
         
-        /* Colores de acierto y error */
         .quiz-boton.correcta { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); font-weight: bold; }
         .quiz-boton.incorrecta { background: var(--rojo-claro); border-color: var(--rojo-cr); color: var(--rojo-cr); font-weight: bold; }
         
@@ -81,16 +77,14 @@
     <main class="contenedor">
         <div class="contenido">
             <h2>Práctica del Módulo 2</h2>
-            <p>Pon a prueba lo que has aprendido sobre la relación con las agencias. <br><em>(Esta práctica no tiene nota. Si te equivocas, se revelará la respuesta correcta en verde).</em></p>
+            <p>Pon a prueba lo que has aprendido sobre la relación con las agencias. <br><em>(Las preguntas y opciones cambian de orden cada vez que entras).</em></p>
             
-            <!-- CUESTIONARIO -->
             <div class="quiz-container" id="quiz-container">
                 <!-- El JavaScript llenará esto automáticamente -->
             </div>
 
             <div class="botones-nav">
                 <a href="modulo-2.html" class="btn btn-azul">⬅️ Volver a la Teoría</a>
-                <!-- AQUÍ DEBES PEGAR EL ENLACE DE TU GOOGLE FORMS DEL MÓDULO 2 -->
                 <a href="#" class="btn" target="_blank">Ir a la Evaluación Oficial ➡️</a>
             </div>
         </div>
@@ -100,10 +94,9 @@
         <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
     </footer>
 
-    <!-- JAVASCRIPT DEL CUESTIONARIO -->
     <script>
         // PREGUNTAS DEL MÓDULO 2
-        const preguntas = [
+        let preguntasOriginales = [
             {
                 pregunta: "En la relación con la agencia a la que sirves, ¿quién trabaja para quién?",
                 opciones: [
@@ -150,8 +143,39 @@
             }
         ];
 
+        let preguntas = [];
         let indicePregunta = 0;
         const contenedor = document.getElementById('quiz-container');
+
+        // Función para mezclar un arreglo (Algoritmo Fisher-Yates)
+        function mezclarArreglo(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Función para preparar el cuestionario (mezclar preguntas y opciones)
+        function prepararCuestionario() {
+            // 1. Mezclar el orden de las preguntas
+            preguntas = mezclarArreglo([...preguntasOriginales]);
+
+            // 2. Mezclar las opciones de cada pregunta
+            preguntas = preguntas.map(p => {
+                let opcionesOriginales = [...p.opciones];
+                let textoCorrecto = opcionesOriginales[p.correcta];
+                
+                let opcionesMezcladas = mezclarArreglo(opcionesOriginales);
+                let nuevoIndiceCorrecto = opcionesMezcladas.indexOf(textoCorrecto);
+
+                return {
+                    pregunta: p.pregunta,
+                    opciones: opcionesMezcladas,
+                    correcta: nuevoIndiceCorrecto
+                };
+            });
+        }
 
         function cargarPregunta() {
             if (indicePregunta >= preguntas.length) {
@@ -224,7 +248,11 @@
             cargarPregunta();
         }
 
-        window.onload = cargarPregunta;
+        // Iniciar todo
+        window.onload = () => {
+            prepararCuestionario();
+            cargarPregunta();
+        };
     </script>
 
 </body>

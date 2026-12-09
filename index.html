@@ -9,7 +9,6 @@
             --rojo-cr: #b30000;
             --rojo-oscuro: #8a0000;
             --verde: #2e7d32;
-            --verde-claro: #e8f5e9;
             --gris-claro: #f4f6f8;
             --texto: #333;
             --blanco: #ffffff;
@@ -51,7 +50,6 @@
         .tarjeta-modulo .check { position: absolute; top: 15px; right: 15px; color: var(--verde); font-size: 1.5rem; display: none; font-weight: bold; }
         .tarjeta-modulo.completado .check { display: block; }
 
-        /* Estilo especial para el Examen Final */
         .tarjeta-examen { border-left: 6px solid #1e88e5; background: #e3f2fd; }
         .tarjeta-examen .numero { background: #1e88e5; }
         .tarjeta-examen:hover { box-shadow: 0 8px 20px rgba(30, 136, 229, 0.2); }
@@ -75,6 +73,12 @@
         .panel-registro .info-carnet strong { color: var(--rojo-cr); }
         .panel-registro .boton-cambiar { background: #666; font-size: 0.85rem; padding: 8px 15px; margin-left: 10px; }
         .panel-registro .boton-cambiar:hover { background: #444; }
+
+        /* Nuevo estilo para la sección del instructor */
+        .seccion-instructor { background: var(--blanco); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .seccion-instructor h3 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 10px; }
+        .seccion-instructor p { font-size: 1.1rem; color: #555; }
+        .seccion-instructor strong { color: var(--texto); font-size: 1.2rem; }
         
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
@@ -235,7 +239,7 @@
                 <p>Formación continua y recursos adicionales.</p>
             </a>
 
-            <!-- Examen Final Integrador (Tarjeta Especial) -->
+            <!-- Examen Final Integrador -->
             <a href="examen-final.html" class="tarjeta-modulo tarjeta-examen" data-modulo="12">
                 <span class="check">✓</span>
                 <span class="numero">🏆</span>
@@ -250,6 +254,13 @@
                 <div id="barraRelleno" class="barra-relleno">0%</div>
             </div>
             <p class="detalle" id="detalleProgreso">0 de 12 pasos completados</p>
+        </section>
+
+        <!-- SECCIÓN DEL INSTRUCTOR -->
+        <section class="seccion-instructor">
+            <h3>👨‍🏫 Instructor y Desarrollador del Curso</h3>
+            <p><strong>Pedro Ramos Herrán</strong></p>
+            <p>Área de Telemática - Cruz Roja Colombiana Seccional Bolívar</p>
         </section>
 
     </main>

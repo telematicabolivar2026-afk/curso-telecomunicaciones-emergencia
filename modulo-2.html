@@ -12,6 +12,7 @@
             --gris-claro: #f4f6f8;
             --texto: #333;
             --blanco: #ffffff;
+            --azul-borde: #1e88e5;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
@@ -38,7 +39,24 @@
         .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
         .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
-        .botones-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+        /* Reproductor de Audio */
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
+        /* Sección de Práctica */
+        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
+        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-practica:hover { background: #1565c0; }
+
+        /* Sección de Evaluación */
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
         .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
         .btn:hover { background: var(--rojo-oscuro); }
         .btn-gris { background: #666; }
@@ -97,10 +115,29 @@
 
             <hr style="margin: 30px 0; border: 1px solid #eee;">
 
-            <h3>📝 Evaluación del Módulo (Calificable)</h3>
-            <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación en Google Forms:</p>
-            <!-- AQUÍ PEGARÁS EL ENLACE DE TU NUEVO GOOGLE FORMS DEL MÓDULO 2 -->
-            <p><a href="AQUI_PEGAREMOS_EL_ENLACE_DE_GOOGLE_FORMS" class="btn" target="_blank">Ir a la Evaluación Oficial</a></p>
+            <!-- REPRODUCTOR DE AUDIO (Para cuando subas el audio del Módulo 2) -->
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el resumen de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo2.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+
+            <!-- BOTÓN HACIA LA PÁGINA DE PRÁCTICA -->
+            <div class="seccion-practica">
+                <h3>🎮 Pon a prueba tus conocimientos</h3>
+                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva. No tiene nota y puedes repetirla las veces que quieras.</p>
+                <a href="practica-2.html" class="btn-practica">Ir a la Práctica del Módulo 2</a>
+            </div>
+
+            <!-- BOTÓN HACIA LA EVALUACIÓN OFICIAL -->
+            <div class="seccion-evaluacion">
+                <h3>📝 Evaluación del Módulo (Calificable)</h3>
+                <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación. Esta sí registra tu nota.</p>
+                <!-- AQUÍ DEBES PEGAR EL ENLACE DE TU GOOGLE FORMS DEL MÓDULO 2 -->
+                <a href="#" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
+            </div>
 
             <div class="botones-nav">
                 <a href="modulo-1.html" class="btn btn-gris">⬅️ Módulo Anterior</a>

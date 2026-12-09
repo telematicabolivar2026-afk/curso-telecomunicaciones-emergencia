@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Teoría de Redes | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .contenido-modulo { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-modulo h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-modulo h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-modulo p { margin-bottom: 15px; font-size: 1.1rem; text-align: justify; }
+        .contenido-modulo ul { margin-bottom: 15px; padding-left: 40px; font-size: 1.1rem; }
+        .contenido-modulo li { margin-bottom: 8px; }
+        
+        .caja-objetivos { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-objetivos h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-objetivos ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
+
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
+        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
+        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-practica:hover { background: #1565c0; }
+
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+        
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido-modulo">
+            <h2>Módulo 4: Teoría de Redes y Sistemas de Comunicación</h2>
+            <p><strong>Carga horaria estimada:</strong> 5 horas</p>
+
+            <div class="caja-objetivos">
+                <h3>🎯 Objetivos del Módulo</h3>
+                <ul>
+                    <li>Comprender el concepto de red de emergencia y sus topologías.</li>
+                    <li>Identificar los roles dentro de una red (Estación Control, estafeta, subordinadas).</li>
+                    <li>Conocer las fases de una emergencia (vigilancia, activación, operaciones, desmovilización).</li>
+                </ul>
+            </div>
+
+            <h3>1. ¿Qué es una red de emergencia?</h3>
+            <p>Una red de emergencia es un sistema organizado de estaciones de radio que se comunican entre sí bajo un propósito común: manejar el tráfico de mensajes durante una crisis. A diferencia de una conversación casual, en una red de emergencia <strong>todo el tráfico debe estar directamente relacionado con la misión</strong>.</p>
+
+            <h3>2. Topologías de red</h3>
+            <ul>
+                <li><strong>Red Dirigida:</strong> Una estación (Estación Control) maneja el tráfico y da la palabra a las demás. Es la más común en emergencias porque evita el caos y las colisiones.</li>
+                <li><strong>Red Libre:</strong> Las estaciones transmiten sin un control central. Se usa en situaciones muy dinámicas o cuando no hay un controlador disponible (poco común en emergencias formales).</li>
+                <li><strong>Red Mixta:</strong> Combina momentos dirigidos con momentos libres, dependiendo de la necesidad.</li>
+            </ul>
+
+            <h3>3. Roles en una red</h3>
+            <ul>
+                <li><strong>Estación Control (ECR):</strong> Es el "director de orquesta". Controla el flujo del tráfico, asigna turnos y mantiene la disciplina en la frecuencia.</li>
+                <li><strong>Estaciones Subordinadas:</strong> Son las estaciones de campo que reportan información a la ECR.</li>
+                <li><strong>Estafeta (Relay):</strong> Es una estación que se ubica en un punto intermedio para retransmitir mensajes entre dos estaciones que no se escuchan directamente.</li>
+            </ul>
+
+            <h3>4. Anatomía de una emergencia (Fases)</h3>
+            <p>Las operaciones de comunicación no son estáticas. Pasan por varias fases:</p>
+            <ul>
+                <li><strong>Vigilancia/Advertencia:</strong> Se monitorean las condiciones (ej. un huracán acercándose) y se preparan los equipos.</li>
+                <li><strong>Activación:</strong> Se encienden las redes y se convoca a los voluntarios.</li>
+                <li><strong>Operaciones:</strong> Es el manejo del tráfico en sí (mensajes, solicitudes, reportes).</li>
+                <li><strong>Desmovilización:</strong> La necesidad disminuye y las redes se van cerrando de forma ordenada.</li>
+                <li><strong>Crítica posterior (Debriefing):</strong> Se revisa qué funcionó y qué se puede mejorar para la próxima vez.</li>
+            </ul>
+
+            <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el resumen de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo4.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+
+            <div class="seccion-practica">
+                <h3>🎮 Pon a prueba tus conocimientos</h3>
+                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva.</p>
+                <a href="practica-4.html" class="btn-practica">Ir a la Práctica del Módulo 4</a>
+            </div>
+
+            <div class="seccion-evaluacion">
+                <h3>📝 Evaluación del Módulo (Calificable)</h3>
+                <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación en Google Forms.</p>
+                <a href="#" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
+            </div>
+
+            <div class="botones-nav">
+                <a href="modulo-3.html" class="btn btn-gris">⬅️ Módulo Anterior</a>
+                <a href="modulo-5.html" class="btn">Siguiente Módulo ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+</body>
+</html>

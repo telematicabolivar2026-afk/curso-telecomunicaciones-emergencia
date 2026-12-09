@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 - Trabajo con el Público | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .contenido-modulo { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-modulo h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-modulo h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-modulo p { margin-bottom: 15px; font-size: 1.1rem; text-align: justify; }
+        .contenido-modulo ul { margin-bottom: 15px; padding-left: 40px; font-size: 1.1rem; }
+        .contenido-modulo li { margin-bottom: 8px; }
+        
+        .caja-objetivos { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-objetivos h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-objetivos ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
+
+        /* Reproductor de Audio */
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
+        /* Sección de Práctica */
+        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
+        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-practica:hover { background: #1565c0; }
+
+        /* Sección de Evaluación */
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+        
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido-modulo">
+            <h2>Módulo 3: Trabajo Directo con el Público y Habilidades de Comunicación</h2>
+            <p><strong>Carga horaria estimada:</strong> 4 horas</p>
+
+            <div class="caja-objetivos">
+                <h3>🎯 Objetivos del Módulo</h3>
+                <ul>
+                    <li>Comprender el rol del radioaficionado ante el público en una emergencia.</li>
+                    <li>Aprender a manejar información sensible y confidencial.</li>
+                    <li>Desarrollar habilidades de comunicación efectiva bajo presión.</li>
+                </ul>
+            </div>
+
+            <h3>1. El rol ante el público</h3>
+            <p>En una emergencia, las personas afectadas están asustadas y buscan información. Tu rol como comunicador no es dar declaraciones oficiales ni hacer promesas, sino <strong>escuchar, contener y derivar</strong> la información a las autoridades o agencias correspondientes.</p>
+
+            <h3>2. Manejo de información sensible</h3>
+            <p>Como operador de comunicaciones, tendrás acceso a información que no es pública (nombres de víctimas, estados de salud, ubicaciones de personas). <strong>La confidencialidad es absoluta.</strong> Nunca compartas estos datos con personas ajenas a la emergencia, ni siquiera con familiares que pregunten por sus seres queridos (para eso están los canales oficiales de consulta).</p>
+
+            <h3>3. Comunicación efectiva bajo presión</h3>
+            <p>Cuando el caos se desata, tu voz debe ser un ancla de calma. Para lograrlo:</p>
+            <ul>
+                <li><strong>Sé breve y claro:</strong> Usa frases cortas y evita tecnicismos.</li>
+                <li><strong>Escucha activamente:</strong> Presta atención a lo que la otra persona dice y confirma lo que entendiste.</li>
+                <li><strong>Mantén la calma:</strong> Si el interlocutor grita o está alterado, baja tu tono de voz y habla despacio.</li>
+                <li><strong>Toma mensajes precisos:</strong> Cuando tomes nota de una solicitud, repite los datos (nombres, direcciones, teléfonos) para asegurarte de que no hay errores.</li>
+            </ul>
+
+            <h3>4. Conoce tus límites</h3>
+            <p>No eres psicólogo, médico ni vocero oficial. Si te enfrentas a una situación que te supera (una persona muy alterada, una consulta médica urgente), pide ayuda a los profesionales correspondientes. Saber derivar a tiempo también es parte de tu trabajo.</p>
+
+            <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+            <!-- REPRODUCTOR DE AUDIO -->
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el resumen de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo3.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+
+            <!-- BOTÓN HACIA LA PÁGINA DE PRÁCTICA -->
+            <div class="seccion-practica">
+                <h3>🎮 Pon a prueba tus conocimientos</h3>
+                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva. No tiene nota y puedes repetirla las veces que quieras.</p>
+                <a href="practica-3.html" class="btn-practica">Ir a la Práctica del Módulo 3</a>
+            </div>
+
+            <!-- BOTÓN HACIA LA EVALUACIÓN OFICIAL -->
+            <div class="seccion-evaluacion">
+                <h3>📝 Evaluación del Módulo (Calificable)</h3>
+                <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación. Esta sí registra tu nota.</p>
+                <!-- AQUÍ DEBES PEGAR EL ENLACE DE TU GOOGLE FORMS DEL MÓDULO 3 -->
+                <a href="#" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
+            </div>
+
+            <div class="botones-nav">
+                <a href="modulo-2.html" class="btn btn-gris">⬅️ Módulo Anterior</a>
+                <a href="modulo-4.html" class="btn">Siguiente Módulo ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+</body>
+</html>

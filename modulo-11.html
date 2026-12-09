@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 11 - Cierre y Recursos | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .contenido-modulo { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-modulo h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-modulo h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-modulo p { margin-bottom: 15px; font-size: 1.1rem; text-align: justify; }
+        .contenido-modulo ul { margin-bottom: 15px; padding-left: 40px; font-size: 1.1rem; }
+        .contenido-modulo li { margin-bottom: 8px; }
+        
+        .caja-objetivos { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-objetivos h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-objetivos ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
+
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
+        /* Sección de Examen Final */
+        .seccion-examen { background: #e8f5e9; padding: 40px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--verde); text-align: center; }
+        .seccion-examen h3 { color: var(--verde); margin-top: 0; font-size: 1.6rem; }
+        .seccion-examen p { font-size: 1.1rem; margin-bottom: 20px; }
+        .btn-examen { background: var(--verde); color: white; padding: 15px 40px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: inline-block; transition: background 0.3s; }
+        .btn-examen:hover { background: #1b5e20; }
+
+        .botones-nav { display: flex; justify-content: center; margin-top: 40px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+        
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido-modulo">
+            <h2>Módulo 11: Oportunidades de Aprendizaje y Cierre</h2>
+            <p><strong>Carga horaria estimada:</strong> 2 horas</p>
+
+            <div class="caja-objetivos">
+                <h3>🎯 Objetivos del Módulo</h3>
+                <ul>
+                    <li>Conocer los recursos disponibles para la formación continua.</li>
+                    <li>Comprender la importancia de la mentoría y los ejercicios periódicos.</li>
+                    <li>Prepararse para el Examen Final Integrador del curso.</li>
+                </ul>
+            </div>
+
+            <h3>1. La formación nunca termina</h3>
+            <p>Este curso te ha dado las bases, pero las telecomunicaciones y los protocolos de emergencia evolucionan constantemente. Un buen operador siempre está aprendiendo. Te recomendamos:</p>
+            <ul>
+                <li>Participar activamente en las redes y simulacros de tu Sociedad Nacional de Radioaficionados.</li>
+                <li>Mantenerse actualizado con los manuales de la IARU y la Cruz Roja.</li>
+                <li>Estudiar nuevos modos de comunicación (radio digital, packet radio, etc.).</li>
+            </ul>
+
+            <h3>2. Mentoría y ejercicios</h3>
+            <p>No te quedes con el conocimiento para ti. Si eres un operador experimentado, conviértete en mentor de los nuevos voluntarios. La mejor forma de aprender es enseñar. Participa en los simulacros anuales; son el único momento seguro para cometer errores y aprender de ellos.</p>
+
+            <h3>3. Conclusión del curso</h3>
+            <p>Has llegado al final de la parte teórica. Ahora sabes que un operador de telecomunicaciones de emergencia no es solo alguien con una radio, sino un profesional disciplinado, con actitud de servicio y preparado para ser parte de la solución, nunca del problema.</p>
+
+            <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el mensaje de cierre</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo11.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+
+            <!-- SECCIÓN DEL EXAMEN FINAL -->
+            <div class="seccion-examen">
+                <h3>🏆 ¡Estás listo para el Examen Final!</h3>
+                <p>Has completado los 11 módulos del curso. Es momento de poner a prueba todos tus conocimientos en el Examen Final Integrador.</p>
+                <!-- AQUÍ PEGARÁS EL ENLACE DE TU GOOGLE FORMS DEL EXAMEN FINAL -->
+                <a href="#" class="btn-examen" target="_blank">Presentar Examen Final</a>
+            </div>
+
+            <div class="botones-nav">
+                <a href="modulo-10.html" class="btn btn-gris">⬅️ Módulo Anterior</a>
+                <a href="index.html" class="btn">Volver al Inicio 🏠</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+</body>
+</html>

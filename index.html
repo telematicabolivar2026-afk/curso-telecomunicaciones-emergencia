@@ -9,6 +9,7 @@
             --rojo-cr: #b30000;
             --rojo-oscuro: #8a0000;
             --verde: #2e7d32;
+            --verde-claro: #e8f5e9;
             --gris-claro: #f4f6f8;
             --texto: #333;
             --blanco: #ffffff;
@@ -49,6 +50,12 @@
         .tarjeta-modulo.completado .numero { background: var(--verde); }
         .tarjeta-modulo .check { position: absolute; top: 15px; right: 15px; color: var(--verde); font-size: 1.5rem; display: none; font-weight: bold; }
         .tarjeta-modulo.completado .check { display: block; }
+
+        /* Estilo especial para el Examen Final */
+        .tarjeta-examen { border-left: 6px solid #1e88e5; background: #e3f2fd; }
+        .tarjeta-examen .numero { background: #1e88e5; }
+        .tarjeta-examen:hover { box-shadow: 0 8px 20px rgba(30, 136, 229, 0.2); }
+        .tarjeta-examen.completado { border-left-color: var(--verde); background: #f0f8f0; }
         
         .progreso { background: var(--blanco); padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
         .progreso h2 { color: var(--rojo-cr); margin-bottom: 20px; }
@@ -227,6 +234,14 @@
                 <h3>Oportunidades de Aprendizaje y Cierre</h3>
                 <p>Formación continua y recursos adicionales.</p>
             </a>
+
+            <!-- Examen Final Integrador (Tarjeta Especial) -->
+            <a href="examen-final.html" class="tarjeta-modulo tarjeta-examen" data-modulo="12">
+                <span class="check">✓</span>
+                <span class="numero">🏆</span>
+                <h3>Examen Final Integrador</h3>
+                <p>Pon a prueba todos los conocimientos adquiridos y obtén tu certificación.</p>
+            </a>
         </section>
 
         <section class="progreso">
@@ -234,7 +249,7 @@
             <div class="barra-progreso">
                 <div id="barraRelleno" class="barra-relleno">0%</div>
             </div>
-            <p class="detalle" id="detalleProgreso">0 de 11 módulos completados</p>
+            <p class="detalle" id="detalleProgreso">0 de 12 pasos completados</p>
         </section>
 
     </main>
@@ -287,7 +302,7 @@
         async function actualizarProgreso() {
             const datos = await leerProgreso();
             const completados = contarModulosCompletados(datos);
-            const total = 11; // Ahora el curso completo tiene 11 módulos (del 1 al 11)
+            const total = 12; // 11 módulos + 1 examen final
             const porcentaje = Math.round((completados / total) * 100);
 
             const barra = document.getElementById('barraRelleno');
@@ -295,7 +310,7 @@
             barra.textContent = porcentaje + '%';
 
             document.getElementById('detalleProgreso').textContent =
-                completados + ' de ' + total + ' módulos completados';
+                completados + ' de ' + total + ' pasos completados';
 
             if (datos) {
                 for (let i = 1; i <= total; i++) {

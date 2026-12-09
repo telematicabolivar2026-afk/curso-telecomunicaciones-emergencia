@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Sistema de Comando de Incidentes | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .contenido-modulo { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-modulo h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-modulo h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-modulo p { margin-bottom: 15px; font-size: 1.1rem; text-align: justify; }
+        .contenido-modulo ul { margin-bottom: 15px; padding-left: 40px; font-size: 1.1rem; }
+        .contenido-modulo li { margin-bottom: 8px; }
+        
+        .caja-objetivos { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-objetivos h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-objetivos ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
+
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
+        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
+        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-practica:hover { background: #1565c0; }
+
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+        
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido-modulo">
+            <h2>Módulo 8: Sistema de Comando de Incidentes (SCI)</h2>
+            <p><strong>Carga horaria estimada:</strong> 4 horas</p>
+
+            <div class="caja-objetivos">
+                <h3>🎯 Objetivos del Módulo</h3>
+                <ul>
+                    <li>Comprender qué es el SCI y por qué es vital en emergencias grandes.</li>
+                    <li>Identificar la estructura organizativa y las secciones del SCI.</li>
+                    <li>Ubicar el rol de las comunicaciones dentro de este sistema.</li>
+                </ul>
+            </div>
+
+            <h3>1. ¿Qué es el SCI?</h3>
+            <p>El Sistema de Comando de Incidentes (SCI) es un modelo de gestión estandarizado que se utiliza en todo el mundo para responder a emergencias. Imagina un incendio forestal gigante donde participan bomberos, policías, Cruz Roja y el ejército. El SCI es el "idioma común" y el organigrama que les permite trabajar juntos sin pisarse los talones.</p>
+
+            <h3>2. Estructura del SCI</h3>
+            <p>El SCI se divide en varias secciones para organizar el caos:</p>
+            <ul>
+                <li><strong>Comandante del Incidente:</strong> Es la máxima autoridad en el sitio. Toma las decisiones finales.</li>
+                <li><strong>Sección de Operaciones:</strong> Son los que hacen el trabajo "en el terreno" (bomberos, rescatistas).</li>
+                <li><strong>Sección de Planificación:</strong> Recopilan información y planean los siguientes pasos.</li>
+                <li><strong>Sección de Logística:</strong> Se encargan de que no falte nada (comida, combustible, equipos). <strong>¡Aquí estamos nosotros!</strong></li>
+                <li><strong>Sección de Administración/Finanzas:</strong> Manejan los costos del incidente.</li>
+            </ul>
+
+            <h3>3. ¿Dónde encaja el Radioaficionado?</h3>
+            <p>Como comunicador de emergencia, tu lugar natural es la <strong>Sección de Logística</strong>, específicamente en la <strong>Unidad de Comunicaciones</strong>. Tu trabajo es proveer el enlace de radio para que el Comandante del Incidente y los jefes de sección puedan coordinar sin depender de la telefonía celular (que suele fallar).</p>
+            
+            <p><strong>Recuerda:</strong> En el SCI, tú no tomas decisiones operativas, no eres el jefe. Eres el experto técnico que facilita que los que sí toman las decisiones puedan hablar entre ellos.</p>
+
+            <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha el resumen de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo8.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
+
+            <div class="seccion-practica">
+                <h3>🎮 Pon a prueba tus conocimientos</h3>
+                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva.</p>
+                <a href="practica-8.html" class="btn-practica">Ir a la Práctica del Módulo 8</a>
+            </div>
+
+            <div class="seccion-evaluacion">
+                <h3>📝 Evaluación del Módulo (Calificable)</h3>
+                <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación en Google Forms.</p>
+                <a href="#" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
+            </div>
+
+            <div class="botones-nav">
+                <a href="modulo-7.html" class="btn btn-gris">⬅️ Módulo Anterior</a>
+                <a href="modulo-9.html" class="btn">Siguiente Módulo ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+</body>
+</html>

@@ -39,6 +39,11 @@
         .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
         .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
+        /* Reproductor de Audio */
+        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
+        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
+        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+
         /* Sección de Práctica */
         .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
         .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
@@ -80,6 +85,15 @@
         <div class="contenido-modulo">
             <h2>Módulo 1: Fundamentos de las Telecomunicaciones de Emergencia</h2>
             <p><strong>Carga horaria estimada:</strong> 4 horas</p>
+
+            <!-- REPRODUCTOR DE AUDIO -->
+            <div class="reproductor-audio">
+                <h4>🎧 Escucha la introducción de este módulo</h4>
+                <audio controls>
+                    <source src="audio/audio-modulo1.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio.
+                </audio>
+            </div>
 
             <div class="caja-objetivos">
                 <h3>🎯 Objetivos del Módulo</h3>

@@ -23,14 +23,12 @@
         .header-titulo p { font-size: 0.9rem; color: #666; }
         .contenedor { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
         
-        /* Nueva presentación mejorada en dos columnas */
         .bienvenida { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 50px; border-top: 5px solid var(--rojo-cr); }
         .bienvenida-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
         .bienvenida-texto h2 { color: var(--rojo-cr); margin-bottom: 15px; font-size: 2rem; }
         .bienvenida-texto .subtitulo { color: #666; font-style: italic; margin-bottom: 20px; font-size: 1.1rem; }
         .bienvenida-texto p { font-size: 1.1rem; margin-bottom: 15px; text-align: justify; }
         
-        /* Caja de objetivos más moderna */
         .objetivos { background: #fff9e6; padding: 30px; border-radius: 8px; border-left: 5px solid #f9a825; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .objetivos h3 { color: var(--rojo-cr); margin-bottom: 15px; text-align: center; font-size: 1.3rem; }
         .objetivos ul { list-style-type: none; padding-left: 0; }
@@ -74,7 +72,6 @@
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
 
-        /* Responsive para celulares */
         @media (max-width: 768px) {
             .bienvenida-grid { grid-template-columns: 1fr; }
         }
@@ -102,10 +99,8 @@
 
     <main class="contenedor">
 
-        <!-- NUEVA SECCIÓN DE BIENVENIDA -->
         <section class="bienvenida">
             <div class="bienvenida-grid">
-                <!-- Columna Izquierda: Texto -->
                 <div class="bienvenida-texto">
                     <h2>¡Bienvenido al Curso!</h2>
                     <p class="subtitulo">Basado en la Guía para Telecomunicaciones de Emergencia de la IARU Región 2 (Edición Revisada 2016)</p>
@@ -119,7 +114,6 @@
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Objetivos -->
                 <div class="objetivos">
                     <h3>🎯 ¿Qué vas a aprender?</h3>
                     <ul>
@@ -161,6 +155,78 @@
                 <h3>Relación con Agencias y Organismos</h3>
                 <p>Sistemas de radio gubernamentales, troncales y la actitud profesional.</p>
             </a>
+
+            <!-- Módulo 3 -->
+            <a href="modulo-3.html" class="tarjeta-modulo" data-modulo="3">
+                <span class="check">✓</span>
+                <span class="numero">3</span>
+                <h3>Trabajo Directo con el Público</h3>
+                <p>Manejo de información, comunicación bajo presión y confidencialidad.</p>
+            </a>
+
+            <!-- Módulo 4 -->
+            <a href="modulo-4.html" class="tarjeta-modulo" data-modulo="4">
+                <span class="check">✓</span>
+                <span class="numero">4</span>
+                <h3>Teoría de Redes y Sistemas</h3>
+                <p>Topologías, roles en la red y fases de la emergencia.</p>
+            </a>
+
+            <!-- Módulo 5 -->
+            <a href="modulo-5.html" class="tarjeta-modulo" data-modulo="5">
+                <span class="check">✓</span>
+                <span class="numero">5</span>
+                <h3>Operación Básica y de Emergencia</h3>
+                <p>Procedimientos, disciplina y uso del alfabeto fonético.</p>
+            </a>
+
+            <!-- Módulo 6 -->
+            <a href="modulo-6.html" class="tarjeta-modulo" data-modulo="6">
+                <span class="check">✓</span>
+                <span class="numero">6</span>
+                <h3>Estación Control (ECR) y Administrador</h3>
+                <p>Liderazgo, control del tráfico y toma de decisiones.</p>
+            </a>
+
+            <!-- Módulo 7 -->
+            <a href="modulo-7.html" class="tarjeta-modulo" data-modulo="7">
+                <span class="check">✓</span>
+                <span class="numero">7</span>
+                <h3>Manejo Básico de Mensajes</h3>
+                <p>Estructura de mensajes, prioridades y registro.</p>
+            </a>
+
+            <!-- Módulo 8 -->
+            <a href="modulo-8.html" class="tarjeta-modulo" data-modulo="8">
+                <span class="check">✓</span>
+                <span class="numero">8</span>
+                <h3>Sistema de Comando de Incidentes</h3>
+                <p>Estructura del SCI y rol de las comunicaciones.</p>
+            </a>
+
+            <!-- Módulo 9 -->
+            <a href="modulo-9.html" class="tarjeta-modulo" data-modulo="9">
+                <span class="check">✓</span>
+                <span class="numero">9</span>
+                <h3>Preparativos, Equipamiento y Despliegue</h3>
+                <p>Kits de emergencia, autosuficiencia y activación.</p>
+            </a>
+
+            <!-- Módulo 10 -->
+            <a href="modulo-10.html" class="tarjeta-modulo" data-modulo="10">
+                <span class="check">✓</span>
+                <span class="numero">10</span>
+                <h3>Operaciones, Logística y Seguridad</h3>
+                <p>Relevos, seguridad en el sitio y debriefing.</p>
+            </a>
+
+            <!-- Módulo 11 -->
+            <a href="modulo-11.html" class="tarjeta-modulo" data-modulo="11">
+                <span class="check">✓</span>
+                <span class="numero">11</span>
+                <h3>Oportunidades de Aprendizaje y Cierre</h3>
+                <p>Formación continua y recursos adicionales.</p>
+            </a>
         </section>
 
         <section class="progreso">
@@ -168,7 +234,7 @@
             <div class="barra-progreso">
                 <div id="barraRelleno" class="barra-relleno">0%</div>
             </div>
-            <p class="detalle" id="detalleProgreso">0 de 2 módulos completados</p>
+            <p class="detalle" id="detalleProgreso">0 de 11 módulos completados</p>
         </section>
 
     </main>
@@ -221,7 +287,7 @@
         async function actualizarProgreso() {
             const datos = await leerProgreso();
             const completados = contarModulosCompletados(datos);
-            const total = 2; 
+            const total = 11; // Ahora el curso completo tiene 11 módulos (del 1 al 11)
             const porcentaje = Math.round((completados / total) * 100);
 
             const barra = document.getElementById('barraRelleno');

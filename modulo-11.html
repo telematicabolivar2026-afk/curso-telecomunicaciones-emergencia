@@ -43,14 +43,20 @@
         .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
         .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
 
-        /* Sección de Examen Final */
-        .seccion-examen { background: #e8f5e9; padding: 40px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--verde); text-align: center; }
+        /* Sección de Evaluación */
+        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
+        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
+        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
+        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+
+        /* Sección del Examen Final (Destacada) */
+        .seccion-examen { background: #e8f5e9; padding: 40px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--verde); text-align: center; box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1); }
         .seccion-examen h3 { color: var(--verde); margin-top: 0; font-size: 1.6rem; }
         .seccion-examen p { font-size: 1.1rem; margin-bottom: 20px; }
         .btn-examen { background: var(--verde); color: white; padding: 15px 40px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: inline-block; transition: background 0.3s; }
         .btn-examen:hover { background: #1b5e20; }
 
-        .botones-nav { display: flex; justify-content: center; margin-top: 40px; }
+        .botones-nav { display: flex; justify-content: center; margin-top: 40px; gap: 20px; }
         .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
         .btn:hover { background: var(--rojo-oscuro); }
         .btn-gris { background: #666; }
@@ -111,6 +117,13 @@
                     <source src="audio/audio-modulo11.mp3" type="audio/mpeg">
                     Tu navegador no soporta la reproducción de audio.
                 </audio>
+            </div>
+
+            <!-- EVALUACIÓN DEL MÓDULO 11 (Cierre) -->
+            <div class="seccion-evaluacion">
+                <h3>📝 Evaluación del Módulo (Calificable)</h3>
+                <p>Para completar este último módulo y guardar tu progreso, realiza la siguiente evaluación.</p>
+                <a href="https://forms.gle/gFWZAER7HqS7yoyS9" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
             </div>
 
             <!-- SECCIÓN DEL EXAMEN FINAL -->

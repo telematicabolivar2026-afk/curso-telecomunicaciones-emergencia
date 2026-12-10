@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final | Curso de Telecomunicaciones de Emergencia</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --verde: #2e7d32;
+            --verde-claro: #e8f5e9;
+            --rojo-claro: #ffebee;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .caja-principal { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--verde); }
+        
+        /* Pantalla de Bienvenida */
+        #pantalla-bienvenida { text-align: center; }
+        #pantalla-bienvenida h2 { color: var(--verde); font-size: 2rem; margin-bottom: 20px; }
+        .alerta { background: #fff3e0; border-left: 5px solid #e65100; padding: 20px; text-align: left; margin: 30px auto; border-radius: 6px; }
+        .alerta strong { color: #e65100; }
+        .btn-iniciar { background: var(--verde); color: white; padding: 18px 50px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.3rem; cursor: pointer; transition: background 0.3s; margin-top: 20px; }
+        .btn-iniciar:hover { background: #1b5e20; }
+
+        /* Pantalla del Examen */
+        #pantalla-examen { display: none; }
+        .barra-tiempo { background: var(--rojo-cr); color: white; padding: 15px; text-align: center; font-size: 1.5rem; font-weight: bold; border-radius: 6px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        
+        .pregunta { background: #fafafa; border-left: 5px solid var(--azul-borde); padding: 20px; margin-bottom: 20px; border-radius: 6px; }
+        .pregunta h4 { font-size: 1.2rem; margin-bottom: 15px; color: #0d47a1; }
+        .opcion { display: block; background: var(--blanco); border: 2px solid #ccc; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+        .opcion:hover { background: #f0f0f0; border-color: #999; }
+        .opcion input { margin-right: 10px; }
+
+        /* Pantalla de Resultados */
+        #pantalla-resultados { display: none; text-align: center; }
+        #pantalla-resultados h2 { font-size: 2rem; margin-bottom: 20px; }
+        #pantalla-resultados p { font-size: 1.2rem; margin-bottom: 15px; }
+        .btn-certificado { background: var(--verde); color: white; padding: 15px 40px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: inline-block; margin-top: 20px; transition: background 0.3s; }
+        .btn-certificado:hover { background: #1b5e20; }
+        .btn-reintentar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
+        .btn-reintentar:hover { background: var(--rojo-oscuro); }
+
+        .botones-nav { display: flex; justify-content: center; margin-top: 30px; }
+        .btn-volver { background: #666; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
+        .btn-volver:hover { background: #444; }
+
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="caja-principal">
+            
+            <!-- PANTALLA 1: BIENVENIDA E INSTRUCCIONES -->
+            <div id="pantalla-bienvenida">
+                <h2>🏆 Examen Final Integrador</h2>
+                <p>Estás a un paso de obtener tu certificación.</p>
+                
+                <div class="alerta">
+                    <strong>⚠️ Instrucciones antes de comenzar:</strong>
+                    <ul>
+                        <li>El examen consta de <strong>15 preguntas</strong> de opción múltiple.</li>
+                        <li>Tienes un tiempo límite de <strong>30 minutos</strong>.</li>
+                        <li>La nota mínima para aprobar es de <strong>70%</strong> (11 respuestas correctas de 15).</li>
+                        <li>Al hacer clic en el botón, el temporizador comenzará a correr.</li>
+                    </ul>
+                </div>
+                <button class="btn-iniciar" onclick="iniciarExamen()">Acepto y presento el Examen Final</button>
+            </div>
+
+            <!-- PANTALLA 2: EL EXAMEN -->
+            <div id="pantalla-examen">
+                <div class="barra-tiempo">Tiempo restante: <span id="timer">30:00</span></div>
+                <form id="formulario-examen">
+                    <div id="contenedor-preguntas"></div>
+                </form>
+            </div>
+
+            <!-- PANTALLA 3: RESULTADOS -->
+            <div id="pantalla-resultados">
+                <h2 id="titulo-resultado"></h2>
+                <p id="mensaje-resultado"></p>
+                <p id="puntaje-resultado" style="font-size: 1.5rem; font-weight: bold;"></p>
+                
+                <!-- Botón para el certificado (oculto por defecto) -->
+                <!-- ENLACE YA INTEGRADO -->
+                <a href="https://forms.gle/WbnNPiBnFvAPVkk7A" id="btn-certificado" class="btn-certificado" target="_blank" style="display: none;">Ir a reclamar mi Certificado ➡️</a>
+                
+                <!-- Botón para reintentar (oculto por defecto) -->
+                <button id="btn-reintentar" class="btn-reintentar" onclick="location.reload()" style="display: none;">🔄 Intentar de nuevo</button>
+            </div>
+
+            <div class="botones-nav">
+                <a href="index.html" class="btn-volver">⬅️ Volver a la Portada del Curso</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+    <script>
+        // 1. BANCO DE PREGUNTAS (15 preguntas)
+        const preguntas = [
+            { p: "¿Cuál es la prioridad número uno de un voluntario antes de desplegarse?", o: ["Llegar primero a la escena.", "Instalar la antena más alta.", "Asegurar su preparación personal y familiar."], c: 2 },
+            { p: "En la relación con la agencia, ¿quién trabaja para quién?", o: ["La agencia trabaja para el voluntario.", "El voluntario trabaja para la agencia.", "Ambos son independientes."], c: 1 },
+            { p: "Si un familiar pregunta por una víctima, ¿qué debes hacer?", o: ["Darle la información.", "Mantener la confidencialidad y dirigirlo a canales oficiales.", "Decirle que no sabes nada."], c: 1 },
+            { p: "¿Cuál es la topología de red más común en emergencias?", o: ["Red Libre.", "Red Dirigida (ECR).", "Red Mixta."], c: 1 },
+            { p: "¿Para qué se utiliza el alfabeto fonético?", o: ["Para hablar rápido.", "Para deletrear datos que puedan confundirse.", "Solo con extranjeros."], c: 1 },
+            { p: "¿Cuál es la función principal de la Estación Control (ECR)?", o: ["Tomar decisiones médicas.", "Mantener el orden y controlar el tráfico.", "Ser el jefe de las agencias."], c: 1 },
+            { p: "¿Cuáles son las tres partes de un mensaje formal?", o: ["Saludo, Cuerpo y Despedida.", "Preámbulo, Texto y Firma.", "Remitente, Fecha y Hora."], c: 1 },
+            { p: "¿Qué significa hacer un 'Read Back'?", o: ["Repetir el mensaje al emisor para confirmar.", "Leer el mensaje en voz alta.", "Guardar el mensaje."], c: 0 },
+            { p: "¿En qué sección del SCI trabajan los comunicadores?", o: ["Operaciones.", "Planificación.", "Logística."], c: 2 },
+            { p: "¿Quién tiene la máxima autoridad bajo el SCI?", o: ["El Comandante del Incidente.", "El jefe de policía.", "El operador más antiguo."], c: 0 },
+            { p: "¿Qué significa ser 'autosuficiente'?", o: ["Que la agencia te dará todo.", "Llevar tu propia comida y baterías (24-48h).", "Irte a casa cuando quieras."], c: 1 },
+            { p: "Al llegar a la escena, ¿cómo debes presentarte?", o: ["Solo con tu nombre.", "Con tu indicativo, nombre y capacidades.", "No presentarte."], c: 1 },
+            { p: "¿Cuál es tu prioridad número uno en el sitio?", o: ["Tu propia seguridad personal.", "Instalar la antena rápido.", "Llegar al epicentro."], c: 0 },
+            { p: "¿Qué es el 'Debriefing'?", o: ["Buscar culpables.", "Crítica constructiva para mejorar.", "Una fiesta."], c: 1 },
+            { p: "¿Propósito de los simulacros anuales?", o: ["Cometer errores y aprender de ellos.", "Perder el tiempo.", "Competir."], c: 0 }
+        ];
+
+        // 2. VARIABLES GLOBALES
+        let tiempoRestante = 30 * 60; // 30 minutos en segundos
+        let intervalo;
+        let respuestasUsuario = {};
+
+        // 3. FUNCIÓN PARA INICIAR EL EXAMEN
+        function iniciarExamen() {
+            document.getElementById('pantalla-bienvenida').style.display = 'none';
+            document.getElementById('pantalla-examen').style.display = 'block';
+            
+            renderizarPreguntas();
+            iniciarTemporizador();
+        }
+
+        // 4. RENDERIZAR LAS PREGUNTAS EN HTML
+        function renderizarPreguntas() {
+            const contenedor = document.getElementById('contenedor-preguntas');
+            preguntas.forEach((pregunta, index) => {
+                const divPregunta = document.createElement('div');
+                divPregunta.classList.add('pregunta');
+                
+                let opcionesHTML = '';
+                pregunta.o.forEach((opcion, i) => {
+                    opcionesHTML += `
+                        <label class="opcion">
+                            <input type="radio" name="pregunta_${index}" value="${i}" onchange="guardarRespuesta(${index}, ${i})">
+                            ${opcion}
+                        </label>
+                    `;
+                });
+
+                divPregunta.innerHTML = `
+                    <h4>${index + 1}. ${pregunta.p}</h4>
+                    ${opcionesHTML}
+                `;
+                contenedor.appendChild(divPregunta);
+            });
+        }
+
+        // 5. GUARDAR RESPUESTAS
+        function guardarRespuesta(indicePregunta, indiceOpcion) {
+            respuestasUsuario[indicePregunta] = indiceOpcion;
+        }
+
+        // 6. TEMPORIZADOR
+        function iniciarTemporizador() {
+            const display = document.getElementById('timer');
+            intervalo = setInterval(() => {
+                const minutos = Math.floor(tiempoRestante / 60);
+                const segundos = tiempoRestante % 60;
+                display.textContent = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+
+                if (tiempoRestante <= 0) {
+                    clearInterval(intervalo);
+                    finalizarExamen(true);
+                } else {
+                    tiempoRestante--;
+                }
+            }, 1000);
+        }
+
+        // 7. FINALIZAR EXAMEN Y CALCULAR NOTA
+        function finalizarExamen(porTiempo = false) {
+            clearInterval(intervalo);
+            document.getElementById('pantalla-examen').style.display = 'none';
+            document.getElementById('pantalla-resultados').style.display = 'block';
+
+            let aciertos = 0;
+            preguntas.forEach((pregunta, index) => {
+                if (respuestasUsuario[index] === pregunta.c) {
+                    aciertos++;
+                }
+            });
+
+            const porcentaje = Math.round((aciertos / preguntas.length) * 100);
+            const titulo = document.getElementById('titulo-resultado');
+            const mensaje = document.getElementById('mensaje-resultado');
+            const puntaje = document.getElementById('puntaje-resultado');
+            const btnCertificado = document.getElementById('btn-certificado');
+            const btnReintentar = document.getElementById('btn-reintentar');
+
+            puntaje.textContent = `Acertaste ${aciertos} de ${preguntas.length} preguntas (${porcentaje}%)`;
+
+            if (porcentaje >= 70) {
+                titulo.textContent = "🎉 ¡Felicidades, has aprobado!";
+                titulo.style.color = "var(--verde)";
+                mensaje.textContent = "Has demostrado tener los conocimientos necesarios para ser un Operador de Telecomunicaciones de Emergencia.";
+                btnCertificado.style.display = 'inline-block';
+                btnReintentar.style.display = 'none';
+            } else {
+                titulo.textContent = "😔 No has alcanzado el puntaje mínimo";
+                titulo.style.color = "var(--rojo-cr)";
+                mensaje.textContent = "No claudiques. Repasa los módulos y vuelve a intentarlo. ¡Estás muy cerca!";
+                btnCertificado.style.display = 'none';
+                btnReintentar.style.display = 'inline-block';
+            }
+        }
+    </script>
+</body>
+</html>

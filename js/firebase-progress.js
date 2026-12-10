@@ -89,3 +89,23 @@ function contarModulosCompletados(datos) {
     }
     return contador;
 }
+// ==========================================
+// FUNCIÓN PARA EL EXAMEN FINAL (Validación)
+// ==========================================
+// Esta función busca el progreso de un estudiante sin depender de si está logueado en la página principal.
+async function leerProgresoPorCedula(cedula) {
+    if (!cedula) return null;
+    try {
+        const docRef = doc(db, "progresos", cedula);
+        const docSnap = await getDoc(docRef);
+        
+        if (docSnap.exists()) {
+            return docSnap.data();
+        } else {
+            return null;
+        }
+    } catch (error) {
+        console.error("Error leyendo el progreso para validación:", error);
+        return null;
+    }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre el Instructor | Curso de Telecomunicaciones de Emergencia</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
+        
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
+        
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .perfil-instructor { background: var(--blanco); padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); }
+        
+        .perfil-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+        .perfil-foto { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--rojo-cr); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .perfil-titulo h2 { color: var(--rojo-cr); font-size: 2.2rem; margin-bottom: 5px; }
+        .perfil-titulo p { font-size: 1.2rem; color: #555; font-style: italic; }
+
+        .perfil-contenido p { font-size: 1.1rem; margin-bottom: 15px; text-align: justify; }
+        .perfil-contenido ul { margin-bottom: 20px; padding-left: 20px; font-size: 1.1rem; }
+        .perfil-contenido li { margin-bottom: 10px; }
+
+        /* Galería de Certificaciones */
+        .galeria-certificados { margin-top: 40px; }
+        .galeria-certificados h3 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .grid-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .img-certificado { width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; }
+        .img-certificado:hover { transform: scale(1.05); }
+
+        .botones-nav { display: flex; justify-content: center; margin-top: 40px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background: var(--rojo-oscuro); }
+
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="perfil-instructor">
+            
+            <!-- CABECERA DEL PERFIL -->
+            <div class="perfil-header">
+                <!-- REEMPLAZA "tu-foto.jpg" POR EL NOMBRE DE TU IMAGEN EN LA CARPETA img -->
+                <img src="img/tu-foto.jpg" alt="Foto del Instructor" class="perfil-foto" onerror="this.src='https://via.placeholder.com/150?text=Foto'">
+                <div class="perfil-titulo">
+                    <h2>Pedro Ramos Herrán</h2>
+                    <p>Instructor y Desarrollador del Curso</p>
+                </div>
+            </div>
+
+            <!-- CONTENIDO BIOGRÁFICO -->
+            <div class="perfil-contenido">
+                <p><strong>Trayectoria en la Cruz Roja Colombiana:</strong> Voluntario activo de la Seccional Bolívar, vinculado al área de Telemática y Radiocomunicaciones. A lo largo de mi tiempo de servicio, he participado en el fortalecimiento de las comunicaciones de emergencia, la capacitación de nuevos voluntarios y el despliegue de redes de apoyo en situaciones de crisis.</p>
+                
+                <p><strong>Especialidad y Formación:</strong> Especialista en Radiotelecomunicaciones y Radio Operador de Despacho (CITEL). Cuento con certificaciones como Instructor y Evaluador, lo que me ha permitido diseñar este curso basado en los estándares de la IARU y las necesidades operativas de la Cruz Roja.</p>
+
+                <p><strong>Misión con este curso:</strong> Mi objetivo es compartir los conocimientos y la experiencia adquirida en el terreno, para que cada voluntario y radioaficionado que se forme aquí, esté preparado para ser un enlace vital en cualquier emergencia. La disciplina, la ética y el compromiso son la base de nuestra labor.</p>
+            </div>
+
+            <!-- GALERÍA DE CERTIFICADOS -->
+            <div class="galeria-certificados">
+                <h3>📜 Certificaciones y Credenciales</h3>
+                <div class="grid-galeria">
+                    <!-- REEMPLAZA LOS NOMBRES DE LAS IMÁGENES CON LAS TUYAS -->
+                    <img src="img/certificado-instructor.jpg" alt="Certificado de Instructor" class="img-certificado" onerror="this.src='https://via.placeholder.com/300x200?text=Certificado+1'">
+                    <img src="img/certificado-especialista.jpg" alt="Certificado de Especialista" class="img-certificado" onerror="this.src='https://via.placeholder.com/300x200?text=Certificado+2'">
+                    <!-- Agrega más imágenes si lo deseas -->
+                </div>
+            </div>
+
+            <div class="botones-nav">
+                <a href="index.html" class="btn">⬅️ Volver a la Portada del Curso</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+</body>
+</html>

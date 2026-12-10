@@ -39,8 +39,8 @@
         /* Galería de Certificaciones */
         .galeria-certificados { margin-top: 40px; }
         .galeria-certificados h3 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        .grid-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .img-certificado { width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; }
+        .grid-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .img-certificado { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; border: 1px solid #ddd; }
         .img-certificado:hover { transform: scale(1.05); }
 
         .botones-nav { display: flex; justify-content: center; margin-top: 40px; }
@@ -71,6 +71,7 @@
             
             <!-- CABECERA DEL PERFIL -->
             <div class="perfil-header">
+                <!-- REEMPLAZA "tu-foto.jpg" POR EL NOMBRE DE TU IMAGEN EN LA CARPETA img -->
                 <img src="img/tu-foto.jpg" alt="Foto del Instructor" class="perfil-foto" onerror="this.src='https://via.placeholder.com/150?text=Foto'">
                 <div class="perfil-titulo">
                     <h2>Pedro Ramos Herrán</h2>
@@ -87,14 +88,22 @@
                 <p><strong>Misión con este curso:</strong> Mi objetivo es compartir los conocimientos y la experiencia adquirida en el terreno, para que cada voluntario y radioaficionado que se forme aquí, esté preparado para ser un enlace vital en cualquier emergencia. La disciplina, la ética y el compromiso son la base de nuestra labor.</p>
             </div>
 
-            <!-- GALERÍA DE CERTIFICADOS -->
+            <!-- GALERÍA DE CERTIFICADOS (Las 11 imágenes) -->
             <div class="galeria-certificados">
-                <h3>📜 Certificaciones y Credenciales</h3>
+                <h3>📜 Certificaciones y Credenciales (11)</h3>
                 <div class="grid-galeria">
-                    <!-- Estas imágenes se mostrarán cuando las subas a la carpeta img -->
-                    <img src="img/certificado-instructor.jpg" alt="Certificado de Instructor" class="img-certificado" onerror="this.src='https://via.placeholder.com/300x200?text=Certificado+1'">
-                    <img src="img/certificado-especialista.jpg" alt="Certificado de Especialista" class="img-certificado" onerror="this.src='https://via.placeholder.com/300x200?text=Certificado+2'">
-                    <img src="img/licencia-radioaficionado.jpg" alt="Licencia de Radioaficionado MinTIC" class="img-certificado" onerror="this.src='https://via.placeholder.com/300x200?text=Licencia+MinTIC'">
+                    <!-- Cambia los nombres por los de tus imágenes reales -->
+                    <img src="img/certificado-1.jpg" alt="Certificación 1" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+1'">
+                    <img src="img/certificado-2.jpg" alt="Certificación 2" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+2'">
+                    <img src="img/certificado-3.jpg" alt="Certificación 3" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+3'">
+                    <img src="img/certificado-4.jpg" alt="Certificación 4" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+4'">
+                    <img src="img/certificado-5.jpg" alt="Certificación 5" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+5'">
+                    <img src="img/certificado-6.jpg" alt="Certificación 6" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+6'">
+                    <img src="img/certificado-7.jpg" alt="Certificación 7" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+7'">
+                    <img src="img/certificado-8.jpg" alt="Certificación 8" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+8'">
+                    <img src="img/certificado-9.jpg" alt="Certificación 9" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+9'">
+                    <img src="img/certificado-10.jpg" alt="Certificación 10" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+10'">
+                    <img src="img/certificado-11.jpg" alt="Certificación 11" class="img-certificado" onerror="this.src='https://via.placeholder.com/200x150?text=Certificado+11'">
                 </div>
             </div>
 

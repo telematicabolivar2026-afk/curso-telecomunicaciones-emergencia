@@ -7,6 +7,7 @@
     <style>
         :root {
             --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
             --verde: #2e7d32;
             --verde-claro: #e8f5e9;
             --rojo-claro: #ffebee;
@@ -46,6 +47,11 @@
         .opcion { display: block; background: var(--blanco); border: 2px solid #ccc; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
         .opcion:hover { background: #f0f0f0; border-color: #999; }
         .opcion input { margin-right: 10px; }
+
+        /* Botón de Finalizar Manual */
+        .contenedor-finalizar { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ccc; }
+        .btn-finalizar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: background 0.3s; }
+        .btn-finalizar:hover { background: var(--rojo-oscuro); }
 
         /* Pantalla de Resultados */
         #pantalla-resultados { display: none; text-align: center; }
@@ -92,8 +98,8 @@
                     <ul>
                         <li>El examen consta de <strong>15 preguntas</strong> de opción múltiple.</li>
                         <li>Tienes un tiempo límite de <strong>30 minutos</strong>.</li>
+                        <li>Si terminas antes, puedes hacer clic en "He terminado" al final de las preguntas.</li>
                         <li>La nota mínima para aprobar es de <strong>70%</strong> (11 respuestas correctas de 15).</li>
-                        <li>Al hacer clic en el botón, el temporizador comenzará a correr.</li>
                     </ul>
                 </div>
                 <button class="btn-iniciar" onclick="iniciarExamen()">Acepto y presento el Examen Final</button>
@@ -102,8 +108,11 @@
             <!-- PANTALLA 2: EL EXAMEN -->
             <div id="pantalla-examen">
                 <div class="barra-tiempo">Tiempo restante: <span id="timer">30:00</span></div>
-                <form id="formulario-examen">
+                <form id="formulario-examen" onsubmit="event.preventDefault(); finalizarExamen(false);">
                     <div id="contenedor-preguntas"></div>
+                    <div class="contenedor-finalizar">
+                        <button type="submit" class="btn-finalizar">✅ He terminado el examen</button>
+                    </div>
                 </form>
             </div>
 
@@ -114,7 +123,6 @@
                 <p id="puntaje-resultado" style="font-size: 1.5rem; font-weight: bold;"></p>
                 
                 <!-- Botón para el certificado (oculto por defecto) -->
-                <!-- ENLACE YA INTEGRADO -->
                 <a href="https://forms.gle/WbnNPiBnFvAPVkk7A" id="btn-certificado" class="btn-certificado" target="_blank" style="display: none;">Ir a reclamar mi Certificado ➡️</a>
                 
                 <!-- Botón para reintentar (oculto por defecto) -->
@@ -206,7 +214,7 @@
 
                 if (tiempoRestante <= 0) {
                     clearInterval(intervalo);
-                    finalizarExamen(true);
+                    finalizarExamen(true); // true = se acabó el tiempo
                 } else {
                     tiempoRestante--;
                 }

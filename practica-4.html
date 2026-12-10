@@ -28,7 +28,6 @@
         .header-titulo p { font-size: 0.9rem; color: #666; }
         
         .contenedor { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        
         .contenido { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); }
         .contenido h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; text-align: center; }
         .contenido p { margin-bottom: 25px; font-size: 1.1rem; text-align: center; color: #555; }
@@ -78,14 +77,15 @@
     <main class="contenedor">
         <div class="contenido">
             <h2>Práctica del Módulo 4</h2>
-            <p>Pon a prueba lo que has aprendido sobre teoría de redes. <br><em>(Esta práctica no tiene nota. Si te equivocas, se revelará la respuesta correcta en verde).</em></p>
+            <p>Pon a prueba lo que has aprendido sobre teoría de redes. <br><em>(Las preguntas y opciones cambian de orden cada vez que entras).</em></p>
             
             <div class="quiz-container" id="quiz-container">
+                <!-- El JavaScript llenará esto automáticamente -->
             </div>
 
             <div class="botones-nav">
                 <a href="modulo-4.html" class="btn btn-azul">⬅️ Volver a la Teoría</a>
-                <a href="#" class="btn" target="_blank">Ir a la Evaluación Oficial ➡️</a>
+                <a href="https://forms.gle/35Btj92kUb7wasna8" class="btn" target="_blank">Ir a la Evaluación Oficial ➡️</a>
             </div>
         </div>
     </main>
@@ -95,7 +95,8 @@
     </footer>
 
     <script>
-        const preguntas = [
+        // PREGUNTAS DEL MÓDULO 4
+        let preguntasOriginales = [
             {
                 pregunta: "¿Cuál es la topología de red más común en emergencias para evitar el caos?",
                 opciones: [
@@ -143,8 +144,35 @@
             }
         ];
 
+        let preguntas = [];
         let indicePregunta = 0;
         const contenedor = document.getElementById('quiz-container');
+
+        function mezclarArreglo(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function prepararCuestionario() {
+            preguntas = mezclarArreglo([...preguntasOriginales]);
+
+            preguntas = preguntas.map(p => {
+                let opcionesOriginales = [...p.opciones];
+                let textoCorrecto = opcionesOriginales[p.correcta];
+                
+                let opcionesMezcladas = mezclarArreglo(opcionesOriginales);
+                let nuevoIndiceCorrecto = opcionesMezcladas.indexOf(textoCorrecto);
+
+                return {
+                    pregunta: p.pregunta,
+                    opciones: opcionesMezcladas,
+                    correcta: nuevoIndiceCorrecto
+                };
+            });
+        }
 
         function cargarPregunta() {
             if (indicePregunta >= preguntas.length) {
@@ -217,7 +245,10 @@
             cargarPregunta();
         }
 
-        window.onload = cargarPregunta;
+        window.onload = () => {
+            prepararCuestionario();
+            cargarPregunta();
+        };
     </script>
 
 </body>

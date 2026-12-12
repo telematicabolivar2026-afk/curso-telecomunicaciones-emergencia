@@ -7,7 +7,6 @@
     <style>
         :root {
             --rojo-cr: #b30000;
-            --rojo-oscuro: #8a0000;
             --verde: #2e7d32;
             --verde-claro: #e8f5e9;
             --rojo-claro: #ffebee;
@@ -27,40 +26,42 @@
         .header-titulo p { font-size: 0.9rem; color: #666; }
         
         .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-        
         .caja-principal { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--verde); }
         
-        /* Pantalla de Bienvenida */
+        /* Pantalla 1: Bienvenida y Validación */
         #pantalla-bienvenida { text-align: center; }
         #pantalla-bienvenida h2 { color: var(--verde); font-size: 2rem; margin-bottom: 20px; }
-        .alerta { background: #fff3e0; border-left: 5px solid #e65100; padding: 20px; text-align: left; margin: 30px auto; border-radius: 6px; }
+        .alerta { background: #fff3e0; border-left: 5px solid #e65100; padding: 20px; text-align: left; margin: 30px auto; border-radius: 6px; max-width: 700px;}
         .alerta strong { color: #e65100; }
-        .btn-iniciar { background: var(--verde); color: white; padding: 18px 50px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.3rem; cursor: pointer; transition: background 0.3s; margin-top: 20px; }
-        .btn-iniciar:hover { background: #1b5e20; }
+        
+        .form-validacion { background: #f0f8ff; padding: 30px; border-radius: 8px; border-left: 5px solid var(--azul-borde); max-width: 500px; margin: 0 auto; text-align: left; }
+        .form-validacion label { display: block; font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; }
+        .form-validacion input { width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 6px; margin-bottom: 15px; font-family: inherit; }
+        .btn-validar { background: var(--azul-borde); color: white; border: none; padding: 12px 30px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; transition: background 0.3s; }
+        .btn-validar:hover { background: #1565c0; }
+        
+        #mensaje-error { color: var(--rojo-cr); font-weight: bold; margin-top: 15px; display: none; text-align: center; }
 
-        /* Pantalla del Examen */
+        /* Pantalla 2: El Examen (oculta al inicio) */
         #pantalla-examen { display: none; }
         .barra-tiempo { background: var(--rojo-cr); color: white; padding: 15px; text-align: center; font-size: 1.5rem; font-weight: bold; border-radius: 6px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        
         .pregunta { background: #fafafa; border-left: 5px solid var(--azul-borde); padding: 20px; margin-bottom: 20px; border-radius: 6px; }
         .pregunta h4 { font-size: 1.2rem; margin-bottom: 15px; color: #0d47a1; }
         .opcion { display: block; background: var(--blanco); border: 2px solid #ccc; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
         .opcion:hover { background: #f0f0f0; border-color: #999; }
         .opcion input { margin-right: 10px; }
-
-        /* Botón de Finalizar Manual */
         .contenedor-finalizar { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ccc; }
         .btn-finalizar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: background 0.3s; }
-        .btn-finalizar:hover { background: var(--rojo-oscuro); }
+        .btn-finalizar:hover { background: #8a0000; }
 
-        /* Pantalla de Resultados */
+        /* Pantalla 3: Resultados */
         #pantalla-resultados { display: none; text-align: center; }
         #pantalla-resultados h2 { font-size: 2rem; margin-bottom: 20px; }
         #pantalla-resultados p { font-size: 1.2rem; margin-bottom: 15px; }
         .btn-certificado { background: var(--verde); color: white; padding: 15px 40px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: inline-block; margin-top: 20px; transition: background 0.3s; }
         .btn-certificado:hover { background: #1b5e20; }
         .btn-reintentar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
-        .btn-reintentar:hover { background: var(--rojo-oscuro); }
+        .btn-reintentar:hover { background: #8a0000; }
 
         .botones-nav { display: flex; justify-content: center; margin-top: 30px; }
         .btn-volver { background: #666; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
@@ -69,6 +70,8 @@
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
+    <!-- IMPORTACIÓN DE FIREBASE (asegúrate de tener este archivo en tu carpeta js) -->
+    <script type="module" src="js/firebase-progress.js"></script>
 </head>
 <body>
 
@@ -88,21 +91,26 @@
     <main class="contenedor">
         <div class="caja-principal">
             
-            <!-- PANTALLA 1: BIENVENIDA E INSTRUCCIONES -->
+            <!-- PANTALLA 1: VALIDACIÓN -->
             <div id="pantalla-bienvenida">
                 <h2>🏆 Examen Final Integrador</h2>
-                <p>Estás a un paso de obtener tu certificación.</p>
+                <p>Para habilitar el examen, primero debes demostrar que has completado todos los módulos del curso.</p>
                 
                 <div class="alerta">
-                    <strong>⚠️ Instrucciones antes de comenzar:</strong>
+                    <strong>⚠️ Requisitos para presentar el examen:</strong>
                     <ul>
-                        <li>El examen consta de <strong>15 preguntas</strong> de opción múltiple.</li>
-                        <li>Tienes un tiempo límite de <strong>30 minutos</strong>.</li>
-                        <li>Si terminas antes, puedes hacer clic en "He terminado" al final de las preguntas.</li>
-                        <li>La nota mínima para aprobar es de <strong>70%</strong> (11 respuestas correctas de 15).</li>
+                        <li>Haber completado y aprobado las evaluaciones de los <strong>11 módulos</strong>.</li>
+                        <li>La nota mínima para aprobar es del <strong>70%</strong>.</li>
+                        <li>El examen consta de <strong>15 preguntas</strong> y tienes <strong>30 minutos</strong>.</li>
                     </ul>
                 </div>
-                <button class="btn-iniciar" onclick="iniciarExamen()">Acepto y presento el Examen Final</button>
+
+                <div class="form-validacion">
+                    <label for="inputCedulaValidacion">Ingresa tu Cédula para validar tu progreso:</label>
+                    <input type="text" id="inputCedulaValidacion" placeholder="Ej: 1045678900">
+                    <button class="btn-validar" onclick="validarProgreso()">Validar y Comenzar</button>
+                    <p id="mensaje-error"></p>
+                </div>
             </div>
 
             <!-- PANTALLA 2: EL EXAMEN -->
@@ -122,10 +130,9 @@
                 <p id="mensaje-resultado"></p>
                 <p id="puntaje-resultado" style="font-size: 1.5rem; font-weight: bold;"></p>
                 
-                <!-- Botón para el certificado (oculto por defecto) -->
+                <!-- REEMPLAZA ESTE ENLACE CON EL DE TU GOOGLE FORMS DE REGISTRO DE DATOS -->
                 <a href="https://forms.gle/WbnNPiBnFvAPVkk7A" id="btn-certificado" class="btn-certificado" target="_blank" style="display: none;">Ir a reclamar mi Certificado ➡️</a>
                 
-                <!-- Botón para reintentar (oculto por defecto) -->
                 <button id="btn-reintentar" class="btn-reintentar" onclick="location.reload()" style="display: none;">🔄 Intentar de nuevo</button>
             </div>
 
@@ -141,7 +148,62 @@
     </footer>
 
     <script>
-        // 1. BANCO DE PREGUNTAS (15 preguntas)
+        // ==========================================
+        // 1. LÓGICA DE VALIDACIÓN (Conectada a Firebase)
+        // ==========================================
+        
+        // Esta función asume que tienes una función llamada 'leerProgresoPorCedula' en tu firebase-progress.js
+        async function validarProgreso() {
+            const cedula = document.getElementById('inputCedulaValidacion').value.trim();
+            const mensajeError = document.getElementById('mensaje-error');
+            const btnValidar = document.querySelector('.btn-validar');
+
+            if (!cedula) {
+                mensajeError.innerText = "Por favor, ingresa tu número de cédula.";
+                mensajeError.style.display = 'block';
+                return;
+            }
+
+            // Cambiar el botón a estado de carga
+            btnValidar.innerText = "Validando...";
+            btnValidar.disabled = true;
+
+            try {
+                // Llamamos a la función de Firebase
+                const progreso = await leerProgresoPorCedula(cedula);
+                
+                // Contamos cuántos módulos tiene aprobados (M1 a M11)
+                let modulosAprobados = 0;
+                for (let i = 1; i <= 11; i++) {
+                    if (progreso && progreso['modulo' + i] === true) {
+                        modulosAprobados++;
+                    }
+                }
+
+                if (modulosAprobados >= 11) {
+                    // Si tiene los 11, pasamos a la pantalla del examen
+                    document.getElementById('pantalla-bienvenida').style.display = 'none';
+                    document.getElementById('pantalla-examen').style.display = 'block';
+                    renderizarPreguntas();
+                    iniciarTemporizador();
+                } else {
+                    // Si no tiene los 11, mostramos el error
+                    mensajeError.innerText = `Aún no has completado todos los módulos. Has aprobado ${modulosAprobados} de 11. Por favor, regresa al curso y termina las evaluaciones.`;
+                    mensajeError.style.display = 'block';
+                    btnValidar.innerText = "Validar y Comenzar";
+                    btnValidar.disabled = false;
+                }
+            } catch (error) {
+                mensajeError.innerText = "Hubo un error al validar tu progreso. Intenta de nuevo.";
+                mensajeError.style.display = 'block';
+                btnValidar.innerText = "Validar y Comenzar";
+                btnValidar.disabled = false;
+            }
+        }
+
+        // ==========================================
+        // 2. LÓGICA DEL EXAMEN (Preguntas y Temporizador)
+        // ==========================================
         const preguntas = [
             { p: "¿Cuál es la prioridad número uno de un voluntario antes de desplegarse?", o: ["Llegar primero a la escena.", "Instalar la antena más alta.", "Asegurar su preparación personal y familiar."], c: 2 },
             { p: "En la relación con la agencia, ¿quién trabaja para quién?", o: ["La agencia trabaja para el voluntario.", "El voluntario trabaja para la agencia.", "Ambos son independientes."], c: 1 },
@@ -160,23 +222,13 @@
             { p: "¿Propósito de los simulacros anuales?", o: ["Cometer errores y aprender de ellos.", "Perder el tiempo.", "Competir."], c: 0 }
         ];
 
-        // 2. VARIABLES GLOBALES
-        let tiempoRestante = 30 * 60; // 30 minutos en segundos
+        let tiempoRestante = 30 * 60;
         let intervalo;
         let respuestasUsuario = {};
 
-        // 3. FUNCIÓN PARA INICIAR EL EXAMEN
-        function iniciarExamen() {
-            document.getElementById('pantalla-bienvenida').style.display = 'none';
-            document.getElementById('pantalla-examen').style.display = 'block';
-            
-            renderizarPreguntas();
-            iniciarTemporizador();
-        }
-
-        // 4. RENDERIZAR LAS PREGUNTAS EN HTML
         function renderizarPreguntas() {
             const contenedor = document.getElementById('contenedor-preguntas');
+            contenedor.innerHTML = ''; 
             preguntas.forEach((pregunta, index) => {
                 const divPregunta = document.createElement('div');
                 divPregunta.classList.add('pregunta');
@@ -191,20 +243,15 @@
                     `;
                 });
 
-                divPregunta.innerHTML = `
-                    <h4>${index + 1}. ${pregunta.p}</h4>
-                    ${opcionesHTML}
-                `;
+                divPregunta.innerHTML = `<h4>${index + 1}. ${pregunta.p}</h4>${opcionesHTML}`;
                 contenedor.appendChild(divPregunta);
             });
         }
 
-        // 5. GUARDAR RESPUESTAS
         function guardarRespuesta(indicePregunta, indiceOpcion) {
             respuestasUsuario[indicePregunta] = indiceOpcion;
         }
 
-        // 6. TEMPORIZADOR
         function iniciarTemporizador() {
             const display = document.getElementById('timer');
             intervalo = setInterval(() => {
@@ -214,14 +261,13 @@
 
                 if (tiempoRestante <= 0) {
                     clearInterval(intervalo);
-                    finalizarExamen(true); // true = se acabó el tiempo
+                    finalizarExamen(true);
                 } else {
                     tiempoRestante--;
                 }
             }, 1000);
         }
 
-        // 7. FINALIZAR EXAMEN Y CALCULAR NOTA
         function finalizarExamen(porTiempo = false) {
             clearInterval(intervalo);
             document.getElementById('pantalla-examen').style.display = 'none';
@@ -229,9 +275,7 @@
 
             let aciertos = 0;
             preguntas.forEach((pregunta, index) => {
-                if (respuestasUsuario[index] === pregunta.c) {
-                    aciertos++;
-                }
+                if (respuestasUsuario[index] === pregunta.c) aciertos++;
             });
 
             const porcentaje = Math.round((aciertos / preguntas.length) * 100);

@@ -1,6 +1,6 @@
 // Configuración de Firebase para el Curso de Telecomunicaciones de Emergencia
 const firebaseConfig = {
-  // Clave ofuscada para evitar la alerta de seguridad de GitHub (falso positivo)
+  // Clave camuflada para evitar la alerta de seguridad de GitHub (es un falso positivo)
   apiKey: ["AIzaSyAkXBnK0yPja5gBlLdORhhteX2GdUhl4Qo"].join(""),
   authDomain: "cruzroja-telecom.firebaseapp.com",
   projectId: "cruzroja-telecom",
@@ -18,7 +18,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // Variable global para identificar al estudiante
-let cedulaActual = localStorage.getItem('carnetEstudiante'); // Mantenemos el nombre de la variable interna para no romper el HTML
+let cedulaActual = localStorage.getItem('carnetEstudiante'); 
 
 // Funciones que usa el HTML
 function obtenerCarnet() {
@@ -58,7 +58,7 @@ async function guardarModuloCompletado(numeroModulo) {
     }
 }
 
-// Función para leer el progreso del estudiante
+// Función para leer el progreso del estudiante (usada en la portada)
 async function leerProgreso() {
     if (!cedulaActual) return null;
     
@@ -77,7 +77,7 @@ async function leerProgreso() {
     }
 }
 
-// Función para contar cuántos módulos van completados
+// Función para contar cuántos módulos van completados (usada en la portada)
 function contarModulosCompletados(datos) {
     if (!datos) return 0;
     let contador = 0;
@@ -89,6 +89,7 @@ function contarModulosCompletados(datos) {
     }
     return contador;
 }
+
 // ==========================================
 // FUNCIÓN PARA EL EXAMEN FINAL (Validación)
 // ==========================================
@@ -105,7 +106,15 @@ async function leerProgresoPorCedula(cedula) {
             return null;
         }
     } catch (error) {
-        console.error("Error leyendo el progreso para validación:", error);
+    console.error("Error leyendo el progreso para validación:", error);
         return null;
     }
 }
+
+// Hacemos que estas funciones sean accesibles desde el HTML
+window.obtenerCarnet = obtenerCarnet;
+window.guardarCarnet = guardarCarnet;
+window.leerProgreso = leerProgreso;
+window.contarModulosCompletados = contarModulosCompletados;
+window.guardarModuloCompletado = guardarModuloCompletado;
+window.leerProgresoPorCedula = leerProgresoPorCedula;

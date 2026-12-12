@@ -118,3 +118,22 @@ window.leerProgreso = leerProgreso;
 window.contarModulosCompletados = contarModulosCompletados;
 window.guardarModuloCompletado = guardarModuloCompletado;
 window.leerProgresoPorCedula = leerProgresoPorCedula;
+// Función temporal para forzar los 11 módulos en la base de datos (solo para pruebas)
+async function forzarProgresoPrueba() {
+    const cedula = "9092343"; // Tu cédula
+    try {
+        const docRef = doc(db, "progresos", cedula);
+        await setDoc(docRef, {
+            cedula: cedula,
+            modulo1: true, modulo2: true, modulo3: true, modulo4: true, 
+            modulo5: true, modulo6: true, modulo7: true, modulo8: true, 
+            modulo9: true, modulo10: true, modulo11: true,
+            ultimaActualizacion: new Date()
+        });
+        console.log("Progreso forzado exitosamente para la cédula: " + cedula);
+        alert("¡Progreso forzado! Ya puedes ir a probar el examen final.");
+    } catch (error) {
+        console.error("Error forzando el progreso:", error);
+        alert("Hubo un error al forzar el progreso.");
+    }
+}

@@ -17,33 +17,27 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
-        
         header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
         .header-logos { display: flex; align-items: center; gap: 20px; }
         .header-logos img { height: 60px; width: auto; }
         .header-titulo { text-align: center; flex-grow: 1; }
         .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
         .header-titulo p { font-size: 0.9rem; color: #666; }
-        
         .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
         .caja-principal { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--verde); }
-        
-        /* Pantalla 1: Bienvenida y Validación */
+
         #pantalla-bienvenida { text-align: center; }
         #pantalla-bienvenida h2 { color: var(--verde); font-size: 2rem; margin-bottom: 20px; }
         .alerta { background: #fff3e0; border-left: 5px solid #e65100; padding: 20px; text-align: left; margin: 30px auto; border-radius: 6px; max-width: 700px;}
         .alerta strong { color: #e65100; }
-        
         .form-validacion { background: #f0f8ff; padding: 30px; border-radius: 8px; border-left: 5px solid var(--azul-borde); max-width: 500px; margin: 0 auto; text-align: left; }
         .form-validacion label { display: block; font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; }
         .form-validacion input { width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 6px; margin-bottom: 15px; font-family: inherit; }
         .btn-validar { background: var(--azul-borde); color: white; border: none; padding: 12px 30px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; transition: background 0.3s; }
         .btn-validar:hover { background: #1565c0; }
         .btn-validar:disabled { background: #999; cursor: not-allowed; }
-        
         #mensaje-error { color: var(--rojo-cr); font-weight: bold; margin-top: 15px; display: none; text-align: center; }
 
-        /* Pantalla 2: El Examen */
         #pantalla-examen { display: none; }
         .barra-tiempo { background: var(--rojo-cr); color: white; padding: 15px; text-align: center; font-size: 1.5rem; font-weight: bold; border-radius: 6px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         .barra-tiempo.alerta-tiempo { background: #e65100; animation: pulso 1s infinite; }
@@ -58,25 +52,29 @@
         .btn-finalizar:hover { background: #8a0000; }
         .contador-respondidas { text-align: center; margin-bottom: 15px; font-size: 1rem; color: #666; }
 
-        /* Pantalla 3: Resultados */
         #pantalla-resultados { display: none; text-align: center; }
         #pantalla-resultados h2 { font-size: 2rem; margin-bottom: 20px; }
         #pantalla-resultados p { font-size: 1.2rem; margin-bottom: 15px; }
-        .btn-certificado { background: var(--verde); color: white; padding: 15px 40px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: inline-block; margin-top: 20px; transition: background 0.3s; }
-        .btn-certificado:hover { background: #1b5e20; }
         .btn-reintentar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
         .btn-reintentar:hover { background: #8a0000; }
         .caja-trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; text-align: left; }
-        .caja-trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+
+        /* FORMULARIO DE DATOS (solo aparece si aprueba) */
+        #pantalla-datos { display: none; text-align: left; margin-top: 30px; padding: 25px; background: #fff9e6; border-left: 5px solid #f9a825; border-radius: 8px; }
+        #pantalla-datos h3 { color: var(--rojo-cr); margin-bottom: 15px; text-align: center; }
+        #pantalla-datos label { display: block; font-weight: bold; margin-top: 10px; }
+        #pantalla-datos input, #pantalla-datos select { width: 100%; padding: 10px; font-size: 1rem; border: 2px solid #ccc; border-radius: 6px; margin-bottom: 10px; font-family: inherit; }
+        .btn-enviar-datos { background: var(--verde); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: background 0.3s; display: block; margin: 20px auto 0; }
+        .btn-enviar-datos:hover { background: #1b5e20; }
+        .btn-enviar-datos:disabled { background: #999; cursor: not-allowed; }
+        #mensaje-envio { text-align: center; margin-top: 15px; font-weight: bold; }
 
         .botones-nav { display: flex; justify-content: center; margin-top: 30px; }
         .btn-volver { background: #666; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
         .btn-volver:hover { background: #444; }
-
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
-    <!-- Importación de Firebase (si existe en tu repo) -->
     <script type="module" src="js/firebase-progress.js"></script>
 </head>
 <body>
@@ -96,19 +94,20 @@
 
     <main class="contenedor">
         <div class="caja-principal">
-            
+
             <!-- PANTALLA 1: VALIDACIÓN -->
             <div id="pantalla-bienvenida">
                 <h2>🏆 Examen Final Integrador</h2>
                 <p>Para habilitar el examen, primero debes demostrar que has completado todos los módulos del curso.</p>
-                
+
                 <div class="alerta">
                     <strong>⚠️ Requisitos para presentar el examen:</strong>
                     <ul>
-                        <li>Haber completado y aprobado las evaluaciones de los <strong>10 módulos</strong>.</li>
+                        <li>Haber aprobado los <strong>10 módulos</strong> de evaluación.</li>
                         <li>La nota mínima para aprobar es del <strong>70%</strong>.</li>
                         <li>El examen consta de <strong>15 preguntas</strong> y tienes <strong>30 minutos</strong>.</li>
                         <li>Si el tiempo llega a 0, el examen se entrega automáticamente.</li>
+                        <li><strong>Importante:</strong> Tus datos personales solo se solicitarán si apruebas. Con ellos se generará automáticamente tu certificado.</li>
                     </ul>
                 </div>
 
@@ -137,13 +136,48 @@
                 <h2 id="titulo-resultado"></h2>
                 <p id="mensaje-resultado"></p>
                 <p id="puntaje-resultado" style="font-size: 1.5rem; font-weight: bold;"></p>
-                
-                <!-- Botón de certificado interno (puedes cambiarlo a la página que uses para el certificado) -->
-                <a href="instructor.html" id="btn-certificado" class="btn-certificado" style="display: none;">Ver mi registro / Certificado ➡️</a>
-                
-                <button id="btn-reintentar" class="btn-reintentar" onclick="location.reload()" style="display: none;">🔄 Intentar de nuevo</button>
 
                 <div class="caja-trazabilidad" id="caja-trazabilidad" style="display:none;"></div>
+
+                <button id="btn-reintentar" class="btn-reintentar" onclick="location.reload()" style="display: none;">🔄 Intentar de nuevo</button>
+
+                <!-- FORMULARIO DE DATOS (solo si aprueba) -->
+                <div id="pantalla-datos">
+                    <h3>📋 ¡Solo falta un paso para tu certificado!</h3>
+                    <p style="text-align:center;">Tus datos se usarán únicamente para generar y enviarte tu certificado por correo.</p>
+
+                    <label for="nombreEst">Nombres y Apellidos *</label>
+                    <input type="text" id="nombreEst" required>
+
+                    <label for="emailEst">Correo Electrónico *</label>
+                    <input type="email" id="emailEst" required>
+
+                    <label for="tipoDocEst">Tipo de Documento</label>
+                    <select id="tipoDocEst">
+                        <option value="C.C.">Cédula de Ciudadanía (C.C.)</option>
+                        <option value="T.I.">Tarjeta de Identidad (T.I.)</option>
+                        <option value="C.E.">Cédula de Extranjería (C.E.)</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                    </select>
+
+                    <label for="numDocEst">Número de Documento *</label>
+                    <input type="text" id="numDocEst" required>
+
+                    <label for="carnetEst">N° Carnet de Cruz Roja (opcional)</label>
+                    <input type="text" id="carnetEst" placeholder="Ej: 123456">
+
+                    <label for="indicativoEst">Indicativo de Radioaficionado (opcional)</label>
+                    <input type="text" id="indicativoEst" placeholder="Ej: HK5ABC">
+
+                    <label for="deptoEst">Departamento o Seccional de CRC *</label>
+                    <input type="text" id="deptoEst" required>
+
+                    <label for="municipioEst">Municipio o Unidad Municipal *</label>
+                    <input type="text" id="municipioEst" required>
+
+                    <button type="button" class="btn-enviar-datos" id="btn-enviar-datos" onclick="enviarDatosYCertificado()">🎓 Generar mi Certificado</button>
+                    <p id="mensaje-envio"></p>
+                </div>
             </div>
 
             <div class="botones-nav">
@@ -158,6 +192,13 @@
     </footer>
 
     <script>
+        // ⚠️ CONFIGURACIÓN: Reemplaza por la URL de tu Apps Script Web App
+        const URL_WEB_APP_APPS_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_WEB_APP";
+
+        let cedulaValidada = '';
+        let notaFinal = 0;
+        let aprobadoFinal = false;
+
         // ==========================================
         // 1. VALIDACIÓN DE PROGRESO
         // ==========================================
@@ -177,28 +218,26 @@
 
             try {
                 let progreso = null;
-                if (typeof leerProgresoPorCedula === 'function') {
-                    progreso = await leerProgresoPorCedula(cedula);
+                if (typeof window.leerProgresoPorCedula === 'function') {
+                    progreso = await window.leerProgresoPorCedula(cedula);
                 } else {
-                    // Fallback: revisar localStorage de los módulos 1 a 10
+                    // Fallback: revisar localStorage
                     progreso = {};
                     for (let i = 1; i <= 10; i++) {
                         const clave = 'evaluacion_modulo' + i + '_trazabilidad';
                         const intentos = JSON.parse(localStorage.getItem(clave) || '[]');
-                        const aprobado = intentos.some(it => it.aprobado === true);
-                        progreso['modulo' + i] = aprobado;
+                        progreso['modulo' + i] = intentos.some(it => it.aprobado === true);
                     }
                 }
 
-                // Verificamos módulos 1 a 10 (el 11 es el cierre, no tiene prueba)
                 let modulosAprobados = 0;
                 for (let i = 1; i <= 10; i++) {
-                    if (progreso && progreso['modulo' + i] === true) {
-                        modulosAprobados++;
-                    }
+                    if (progreso && progreso['modulo' + i] === true) modulosAprobados++;
                 }
 
                 if (modulosAprobados >= 10) {
+                    cedulaValidada = cedula;
+                    localStorage.setItem('carnetEstudiante', cedula);
                     document.getElementById('pantalla-bienvenida').style.display = 'none';
                     document.getElementById('pantalla-examen').style.display = 'block';
                     renderizarPreguntas();
@@ -244,21 +283,18 @@
 
         function renderizarPreguntas() {
             const contenedor = document.getElementById('contenedor-preguntas');
-            contenedor.innerHTML = ''; 
+            contenedor.innerHTML = '';
             preguntas.forEach((pregunta, index) => {
                 const divPregunta = document.createElement('div');
                 divPregunta.classList.add('pregunta');
-                
                 let opcionesHTML = '';
                 pregunta.o.forEach((opcion, i) => {
                     opcionesHTML += `
                         <label class="opcion">
                             <input type="radio" name="pregunta_${index}" value="${i}" onchange="guardarRespuesta(${index}, ${i})">
                             ${opcion}
-                        </label>
-                    `;
+                        </label>`;
                 });
-
                 divPregunta.innerHTML = `<h4>${index + 1}. ${pregunta.p}</h4>${opcionesHTML}`;
                 contenedor.appendChild(divPregunta);
             });
@@ -271,23 +307,18 @@
         }
 
         function actualizarContador() {
-            const respondidas = Object.keys(respuestasUsuario).filter(k => respuestasUsuario[k] !== undefined && respuestasUsuario[k] !== null).length;
+            const respondidas = Object.keys(respuestasUsuario).length;
             document.getElementById('contador-respondidas').textContent = `Respondidas: ${respondidas} de ${preguntas.length}`;
         }
 
         function iniciarTemporizador() {
             const display = document.getElementById('timer');
             const barra = document.getElementById('barra-tiempo');
-
             intervalo = setInterval(() => {
                 const minutos = Math.floor(tiempoRestante / 60);
                 const segundos = tiempoRestante % 60;
                 display.textContent = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
-
-                if (tiempoRestante <= 300) {
-                    barra.classList.add('alerta-tiempo');
-                }
-
+                if (tiempoRestante <= 300) barra.classList.add('alerta-tiempo');
                 if (tiempoRestante <= 0) {
                     clearInterval(intervalo);
                     finalizarExamen(true);
@@ -301,9 +332,7 @@
             if (!porTiempo) {
                 const sinResponder = preguntas.length - Object.keys(respuestasUsuario).length;
                 let msg = "¿Estás seguro de entregar el examen ahora?";
-                if (sinResponder > 0) {
-                    msg += `\n\nTienes ${sinResponder} pregunta(s) sin responder.`;
-                }
+                if (sinResponder > 0) msg += `\n\nTienes ${sinResponder} pregunta(s) sin responder.`;
                 if (!confirm(msg)) return;
             }
 
@@ -317,36 +346,36 @@
             });
 
             const porcentaje = Math.round((aciertos / preguntas.length) * 100);
+            notaFinal = porcentaje;
+            aprobadoFinal = porcentaje >= 70;
+
             const titulo = document.getElementById('titulo-resultado');
             const mensaje = document.getElementById('mensaje-resultado');
             const puntaje = document.getElementById('puntaje-resultado');
-            const btnCertificado = document.getElementById('btn-certificado');
             const btnReintentar = document.getElementById('btn-reintentar');
             const cajaTrazabilidad = document.getElementById('caja-trazabilidad');
+            const pantallaDatos = document.getElementById('pantalla-datos');
 
             puntaje.textContent = `Acertaste ${aciertos} de ${preguntas.length} preguntas (${porcentaje}%)`;
 
-            // Guardar intento en localStorage para trazabilidad
+            // Guardar intento en localStorage
             const ahora = new Date();
             const intento = {
                 idSesion: 'FINAL-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
-                modulo: 'final',
-                cedula: document.getElementById('inputCedulaValidacion').value.trim(),
+                cedula: cedulaValidada,
                 fecha: ahora.toISOString(),
                 fechaLocal: ahora.toLocaleString('es-CO'),
                 respuestas: respuestasUsuario,
                 correctas: aciertos,
                 total: preguntas.length,
                 nota: porcentaje,
-                aprobado: porcentaje >= 70,
+                aprobado: aprobadoFinal,
                 entregaAutomatica: !!porTiempo
             };
 
             const claveFinal = 'evaluacion_examen_final_trazabilidad';
             let intentos = [];
-            try {
-                intentos = JSON.parse(localStorage.getItem(claveFinal) || '[]');
-            } catch (e) { intentos = []; }
+            try { intentos = JSON.parse(localStorage.getItem(claveFinal) || '[]'); } catch (e) {}
             intentos.push(intento);
             localStorage.setItem(claveFinal, JSON.stringify(intentos));
 
@@ -358,27 +387,67 @@
                 <p><strong>Entrega automática por tiempo:</strong> ${porTiempo ? 'Sí' : 'No'}</p>
             `;
 
-            // Si existe función de guardado en Firebase, la llamamos
-            if (typeof guardarResultadoFinal === 'function') {
-                try {
-                    guardarResultadoFinal(intento);
-                } catch (e) { console.warn('No se pudo guardar en Firebase:', e); }
-            }
-
-            if (porcentaje >= 70) {
+            if (aprobadoFinal) {
                 titulo.textContent = "🎉 ¡Felicidades, has aprobado!";
                 titulo.style.color = "var(--verde)";
-                mensaje.textContent = "Has demostrado tener los conocimientos necesarios para ser un Operador de Telecomunicaciones de Emergencia.";
-                btnCertificado.style.display = 'inline-block';
+                mensaje.textContent = "Para recibir tu certificado, completa tus datos personales. Se generará automáticamente y se enviará a tu correo.";
                 btnReintentar.style.display = 'none';
+                pantallaDatos.style.display = 'block';
+                document.getElementById('numDocEst').value = cedulaValidada;
             } else {
                 titulo.textContent = "😔 No has alcanzado el puntaje mínimo";
                 titulo.style.color = "var(--rojo-cr)";
                 mensaje.textContent = "No claudiques. Repasa los módulos y vuelve a intentarlo. ¡Estás muy cerca!";
-                btnCertificado.style.display = 'none';
                 btnReintentar.style.display = 'inline-block';
+                pantallaDatos.style.display = 'none';
             }
         }
-    </script>
-</body>
-</html>
+
+        // ==========================================
+        // 3. ENVÍO DE DATOS AL APPS SCRIPT (solo si aprueba)
+        // ==========================================
+        async function enviarDatosYCertificado() {
+            const btn = document.getElementById('btn-enviar-datos');
+            const msg = document.getElementById('mensaje-envio');
+
+            const nombre = document.getElementById('nombreEst').value.trim();
+            const email = document.getElementById('emailEst').value.trim();
+            const tipoDoc = document.getElementById('tipoDocEst').value;
+            const numDoc = document.getElementById('numDocEst').value.trim();
+            const carnet = document.getElementById('carnetEst').value.trim() || 'N/A';
+            const indicativo = document.getElementById('indicativoEst').value.trim() || 'No aplica';
+            const depto = document.getElementById('deptoEst').value.trim();
+            const municipio = document.getElementById('municipioEst').value.trim();
+
+            if (!nombre || !email || !numDoc || !depto || !municipio) {
+                msg.style.color = 'var(--rojo-cr)';
+                msg.textContent = '⚠️ Por favor completa todos los campos obligatorios (*).';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando datos...';
+            msg.style.color = '#333';
+            msg.textContent = '⏳ Enviando tus datos para generar el certificado...';
+
+            const datos = { nombre, email, tipoDoc, numDoc, carnet, indicativo, depto, municipio };
+
+            // Guardar en localStorage
+            localStorage.setItem('datos_estudiante_curso', JSON.stringify(datos));
+            localStorage.setItem('carnetEstudiante', numDoc);
+
+            // Guardar en Firebase si está disponible
+            if (typeof window.guardarDatosEstudiante === 'function') {
+                try {
+                    await window.guardarDatosEstudiante(numDoc, datos);
+                } catch (e) { console.warn('No se pudo guardar en Firebase:', e); }
+            }
+
+            // Enviar al Apps Script
+            if (URL_WEB_APP_APPS_SCRIPT && URL_WEB_APP_APPS_SCRIPT !== "PEGA_AQUI_LA_URL_DE_TU_WEB_APP") {
+                const payload = { ...datos, nota: notaFinal, aprobado: true, cedula: numDoc };
+                try {
+                    await fetch(URL_WEB_APP_APPS_SCRIPT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers

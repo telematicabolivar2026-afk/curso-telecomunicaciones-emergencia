@@ -395,6 +395,9 @@
             `;
 
             if (aprobadoFinal) {
+                if (typeof window.guardarExamenFinalAprobado === 'function') {
+                    window.guardarExamenFinalAprobado(cedulaValidada, notaFinal);
+                }
                 titulo.textContent = "🎉 ¡Felicidades, has aprobado!";
                 titulo.style.color = "var(--verde)";
                 mensaje.textContent = "Para recibir tu certificado, completa tus datos personales. Se generará automáticamente y se enviará a tu correo.";

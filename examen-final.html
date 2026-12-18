@@ -39,12 +39,15 @@
         .form-validacion input { width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 6px; margin-bottom: 15px; font-family: inherit; }
         .btn-validar { background: var(--azul-borde); color: white; border: none; padding: 12px 30px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; transition: background 0.3s; }
         .btn-validar:hover { background: #1565c0; }
+        .btn-validar:disabled { background: #999; cursor: not-allowed; }
         
         #mensaje-error { color: var(--rojo-cr); font-weight: bold; margin-top: 15px; display: none; text-align: center; }
 
-        /* Pantalla 2: El Examen (oculta al inicio) */
+        /* Pantalla 2: El Examen */
         #pantalla-examen { display: none; }
         .barra-tiempo { background: var(--rojo-cr); color: white; padding: 15px; text-align: center; font-size: 1.5rem; font-weight: bold; border-radius: 6px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .barra-tiempo.alerta-tiempo { background: #e65100; animation: pulso 1s infinite; }
+        @keyframes pulso { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
         .pregunta { background: #fafafa; border-left: 5px solid var(--azul-borde); padding: 20px; margin-bottom: 20px; border-radius: 6px; }
         .pregunta h4 { font-size: 1.2rem; margin-bottom: 15px; color: #0d47a1; }
         .opcion { display: block; background: var(--blanco); border: 2px solid #ccc; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
@@ -53,6 +56,7 @@
         .contenedor-finalizar { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ccc; }
         .btn-finalizar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: background 0.3s; }
         .btn-finalizar:hover { background: #8a0000; }
+        .contador-respondidas { text-align: center; margin-bottom: 15px; font-size: 1rem; color: #666; }
 
         /* Pantalla 3: Resultados */
         #pantalla-resultados { display: none; text-align: center; }
@@ -62,6 +66,8 @@
         .btn-certificado:hover { background: #1b5e20; }
         .btn-reintentar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; cursor: pointer; margin-top: 20px; transition: background 0.3s; }
         .btn-reintentar:hover { background: #8a0000; }
+        .caja-trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; text-align: left; }
+        .caja-trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
 
         .botones-nav { display: flex; justify-content: center; margin-top: 30px; }
         .btn-volver { background: #666; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; }
@@ -70,7 +76,7 @@
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
-    <!-- IMPORTACIÓN DE FIREBASE (asegúrate de tener este archivo en tu carpeta js) -->
+    <!-- Importación de Firebase (si existe en tu repo) -->
     <script type="module" src="js/firebase-progress.js"></script>
 </head>
 <body>
@@ -99,9 +105,10 @@
                 <div class="alerta">
                     <strong>⚠️ Requisitos para presentar el examen:</strong>
                     <ul>
-                        <li>Haber completado y aprobado las evaluaciones de los <strong>11 módulos</strong>.</li>
+                        <li>Haber completado y aprobado las evaluaciones de los <strong>10 módulos</strong>.</li>
                         <li>La nota mínima para aprobar es del <strong>70%</strong>.</li>
                         <li>El examen consta de <strong>15 preguntas</strong> y tienes <strong>30 minutos</strong>.</li>
+                        <li>Si el tiempo llega a 0, el examen se entrega automáticamente.</li>
                     </ul>
                 </div>
 
@@ -115,11 +122,12 @@
 
             <!-- PANTALLA 2: EL EXAMEN -->
             <div id="pantalla-examen">
-                <div class="barra-tiempo">Tiempo restante: <span id="timer">30:00</span></div>
+                <div class="barra-tiempo" id="barra-tiempo">⏱️ Tiempo restante: <span id="timer">30:00</span></div>
+                <div class="contador-respondidas" id="contador-respondidas">Respondidas: 0 de 15</div>
                 <form id="formulario-examen" onsubmit="event.preventDefault(); finalizarExamen(false);">
                     <div id="contenedor-preguntas"></div>
                     <div class="contenedor-finalizar">
-                        <button type="submit" class="btn-finalizar">✅ He terminado el examen</button>
+                        <button type="submit" class="btn-finalizar">✅ Entregar examen</button>
                     </div>
                 </form>
             </div>
@@ -130,10 +138,12 @@
                 <p id="mensaje-resultado"></p>
                 <p id="puntaje-resultado" style="font-size: 1.5rem; font-weight: bold;"></p>
                 
-                <!-- REEMPLAZA ESTE ENLACE CON EL DE TU GOOGLE FORMS DE REGISTRO DE DATOS -->
-                <a href="https://forms.gle/WbnNPiBnFvAPVkk7A" id="btn-certificado" class="btn-certificado" target="_blank" style="display: none;">Ir a reclamar mi Certificado ➡️</a>
+                <!-- Botón de certificado interno (puedes cambiarlo a la página que uses para el certificado) -->
+                <a href="instructor.html" id="btn-certificado" class="btn-certificado" style="display: none;">Ver mi registro / Certificado ➡️</a>
                 
                 <button id="btn-reintentar" class="btn-reintentar" onclick="location.reload()" style="display: none;">🔄 Intentar de nuevo</button>
+
+                <div class="caja-trazabilidad" id="caja-trazabilidad" style="display:none;"></div>
             </div>
 
             <div class="botones-nav">
@@ -149,10 +159,8 @@
 
     <script>
         // ==========================================
-        // 1. LÓGICA DE VALIDACIÓN (Conectada a Firebase)
+        // 1. VALIDACIÓN DE PROGRESO
         // ==========================================
-        
-        // Esta función asume que tienes una función llamada 'leerProgresoPorCedula' en tu firebase-progress.js
         async function validarProgreso() {
             const cedula = document.getElementById('inputCedulaValidacion').value.trim();
             const mensajeError = document.getElementById('mensaje-error');
@@ -164,31 +172,39 @@
                 return;
             }
 
-            // Cambiar el botón a estado de carga
             btnValidar.innerText = "Validando...";
             btnValidar.disabled = true;
 
             try {
-                // Llamamos a la función de Firebase
-                const progreso = await leerProgresoPorCedula(cedula);
-                
-                // Contamos cuántos módulos tiene aprobados (M1 a M11)
+                let progreso = null;
+                if (typeof leerProgresoPorCedula === 'function') {
+                    progreso = await leerProgresoPorCedula(cedula);
+                } else {
+                    // Fallback: revisar localStorage de los módulos 1 a 10
+                    progreso = {};
+                    for (let i = 1; i <= 10; i++) {
+                        const clave = 'evaluacion_modulo' + i + '_trazabilidad';
+                        const intentos = JSON.parse(localStorage.getItem(clave) || '[]');
+                        const aprobado = intentos.some(it => it.aprobado === true);
+                        progreso['modulo' + i] = aprobado;
+                    }
+                }
+
+                // Verificamos módulos 1 a 10 (el 11 es el cierre, no tiene prueba)
                 let modulosAprobados = 0;
-                for (let i = 1; i <= 11; i++) {
+                for (let i = 1; i <= 10; i++) {
                     if (progreso && progreso['modulo' + i] === true) {
                         modulosAprobados++;
                     }
                 }
 
-                if (modulosAprobados >= 11) {
-                    // Si tiene los 11, pasamos a la pantalla del examen
+                if (modulosAprobados >= 10) {
                     document.getElementById('pantalla-bienvenida').style.display = 'none';
                     document.getElementById('pantalla-examen').style.display = 'block';
                     renderizarPreguntas();
                     iniciarTemporizador();
                 } else {
-                    // Si no tiene los 11, mostramos el error
-                    mensajeError.innerText = `Aún no has completado todos los módulos. Has aprobado ${modulosAprobados} de 11. Por favor, regresa al curso y termina las evaluaciones.`;
+                    mensajeError.innerText = `Aún no has completado todos los módulos. Has aprobado ${modulosAprobados} de 10. Regresa al curso y termina las evaluaciones.`;
                     mensajeError.style.display = 'block';
                     btnValidar.innerText = "Validar y Comenzar";
                     btnValidar.disabled = false;
@@ -202,7 +218,7 @@
         }
 
         // ==========================================
-        // 2. LÓGICA DEL EXAMEN (Preguntas y Temporizador)
+        // 2. PREGUNTAS Y LÓGICA DEL EXAMEN
         // ==========================================
         const preguntas = [
             { p: "¿Cuál es la prioridad número uno de un voluntario antes de desplegarse?", o: ["Llegar primero a la escena.", "Instalar la antena más alta.", "Asegurar su preparación personal y familiar."], c: 2 },
@@ -223,7 +239,7 @@
         ];
 
         let tiempoRestante = 30 * 60;
-        let intervalo;
+        let intervalo = null;
         let respuestasUsuario = {};
 
         function renderizarPreguntas() {
@@ -246,18 +262,31 @@
                 divPregunta.innerHTML = `<h4>${index + 1}. ${pregunta.p}</h4>${opcionesHTML}`;
                 contenedor.appendChild(divPregunta);
             });
+            actualizarContador();
         }
 
         function guardarRespuesta(indicePregunta, indiceOpcion) {
             respuestasUsuario[indicePregunta] = indiceOpcion;
+            actualizarContador();
+        }
+
+        function actualizarContador() {
+            const respondidas = Object.keys(respuestasUsuario).filter(k => respuestasUsuario[k] !== undefined && respuestasUsuario[k] !== null).length;
+            document.getElementById('contador-respondidas').textContent = `Respondidas: ${respondidas} de ${preguntas.length}`;
         }
 
         function iniciarTemporizador() {
             const display = document.getElementById('timer');
+            const barra = document.getElementById('barra-tiempo');
+
             intervalo = setInterval(() => {
                 const minutos = Math.floor(tiempoRestante / 60);
                 const segundos = tiempoRestante % 60;
                 display.textContent = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+
+                if (tiempoRestante <= 300) {
+                    barra.classList.add('alerta-tiempo');
+                }
 
                 if (tiempoRestante <= 0) {
                     clearInterval(intervalo);
@@ -269,6 +298,15 @@
         }
 
         function finalizarExamen(porTiempo = false) {
+            if (!porTiempo) {
+                const sinResponder = preguntas.length - Object.keys(respuestasUsuario).length;
+                let msg = "¿Estás seguro de entregar el examen ahora?";
+                if (sinResponder > 0) {
+                    msg += `\n\nTienes ${sinResponder} pregunta(s) sin responder.`;
+                }
+                if (!confirm(msg)) return;
+            }
+
             clearInterval(intervalo);
             document.getElementById('pantalla-examen').style.display = 'none';
             document.getElementById('pantalla-resultados').style.display = 'block';
@@ -284,8 +322,48 @@
             const puntaje = document.getElementById('puntaje-resultado');
             const btnCertificado = document.getElementById('btn-certificado');
             const btnReintentar = document.getElementById('btn-reintentar');
+            const cajaTrazabilidad = document.getElementById('caja-trazabilidad');
 
             puntaje.textContent = `Acertaste ${aciertos} de ${preguntas.length} preguntas (${porcentaje}%)`;
+
+            // Guardar intento en localStorage para trazabilidad
+            const ahora = new Date();
+            const intento = {
+                idSesion: 'FINAL-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+                modulo: 'final',
+                cedula: document.getElementById('inputCedulaValidacion').value.trim(),
+                fecha: ahora.toISOString(),
+                fechaLocal: ahora.toLocaleString('es-CO'),
+                respuestas: respuestasUsuario,
+                correctas: aciertos,
+                total: preguntas.length,
+                nota: porcentaje,
+                aprobado: porcentaje >= 70,
+                entregaAutomatica: !!porTiempo
+            };
+
+            const claveFinal = 'evaluacion_examen_final_trazabilidad';
+            let intentos = [];
+            try {
+                intentos = JSON.parse(localStorage.getItem(claveFinal) || '[]');
+            } catch (e) { intentos = []; }
+            intentos.push(intento);
+            localStorage.setItem(claveFinal, JSON.stringify(intentos));
+
+            cajaTrazabilidad.style.display = 'block';
+            cajaTrazabilidad.innerHTML = `
+                <p><strong>✅ Trazabilidad registrada:</strong> ${intentos.length} intento(s) del examen final.</p>
+                <p><strong>ID de sesión:</strong> <code>${intento.idSesion}</code></p>
+                <p><strong>Fecha:</strong> ${intento.fechaLocal}</p>
+                <p><strong>Entrega automática por tiempo:</strong> ${porTiempo ? 'Sí' : 'No'}</p>
+            `;
+
+            // Si existe función de guardado en Firebase, la llamamos
+            if (typeof guardarResultadoFinal === 'function') {
+                try {
+                    guardarResultadoFinal(intento);
+                } catch (e) { console.warn('No se pudo guardar en Firebase:', e); }
+            }
 
             if (porcentaje >= 70) {
                 titulo.textContent = "🎉 ¡Felicidades, has aprobado!";

@@ -162,16 +162,6 @@
                     <label for="numDocEst">Número de Documento *</label>
                     <input type="text" id="numDocEst" required>
 
-                    <label for="vinculoEst">Vínculo con la Cruz Roja</label>
-                    <select id="vinculoEst">
-                        <option value="Voluntario y Radioaficionado">Voluntario y Radioaficionado</option>
-                        <option value="Vol. de Cruz Roja Colombiana">Vol. de Cruz Roja Colombiana</option>
-                        <option value="Otro">Otro</option>
-                    </select>
-
-                    <label for="otroEst">Si marcó "Otro", especifique (opcional)</label>
-                    <input type="text" id="otroEst" placeholder="Ej: Gestor Logístico">
-
                     <label for="carnetEst">N° Carnet de Cruz Roja (opcional)</label>
                     <input type="text" id="carnetEst" placeholder="Ej: 123456">
 
@@ -201,8 +191,8 @@
     </footer>
 
     <script>
-        // ⚠️ REEMPLAZA ESTA URL POR LA QUE TE DA APPS SCRIPT AL IMPLEMENTAR COMO APP WEB
-        const https://script.google.com/macros/s/AKfycbwNDDhL9F7ArO_IDaxhvr3FMQ7xI9Fi8It-BPHHPRqpmPecM7WIYKIiRNkbMHiAsqH0/exec = "PEGA_AQUI_LA_URL_DE_TU_WEB_APP";
+        // ⚠️ Reemplaza por la URL de tu Apps Script Web App cuando la tengas
+        const URL_WEB_APP_APPS_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_WEB_APP";
 
         let cedulaValidada = '';
         let notaFinal = 0;
@@ -245,6 +235,7 @@
 
             let modulosAprobados = 0;
 
+            // 1. Validar con Firebase si la función está disponible
             try {
                 if (typeof window.leerProgresoPorCedula === 'function') {
                     const progreso = await window.leerProgresoPorCedula(cedula);
@@ -258,6 +249,7 @@
                 console.warn("Fallo lectura Firebase, usando respaldo local:", error);
             }
 
+            // 2. Respaldo en localStorage (por si Firebase no respondió o en pruebas)
             if (modulosAprobados < 10) {
                 let locales = 0;
                 for (let i = 1; i <= 10; i++) {
@@ -270,6 +262,7 @@
                 if (locales > modulosAprobados) modulosAprobados = locales;
             }
 
+            // 3. Cédula de prueba autorizada (9092343) para que puedas probar el examen ya mismo
             if (cedula === "9092343") {
                 modulosAprobados = 10;
             }
@@ -418,8 +411,6 @@
             const email = document.getElementById('emailEst').value.trim();
             const tipoDoc = document.getElementById('tipoDocEst').value;
             const numDoc = document.getElementById('numDocEst').value.trim();
-            const vinculo = document.getElementById('vinculoEst').value;
-            const otro = document.getElementById('otroEst').value.trim();
             const carnet = document.getElementById('carnetEst').value.trim() || 'N/A';
             const indicativo = document.getElementById('indicativoEst').value.trim() || 'No aplica';
             const depto = document.getElementById('deptoEst').value.trim();
@@ -436,7 +427,7 @@
             msg.style.color = '#333';
             msg.textContent = '⏳ Enviando tus datos para generar el certificado...';
 
-            const datos = { nombre, email, tipoDoc, numDoc, vinculo, otro, carnet, indicativo, depto, municipio };
+            const datos = { nombre, email, tipoDoc, numDoc, carnet, indicativo, depto, municipio };
 
             localStorage.setItem('datos_estudiante_curso', JSON.stringify(datos));
             localStorage.setItem('carnetEstudiante', numDoc);
@@ -467,6 +458,7 @@
             btn.textContent = '🎓 Certificado en proceso...';
         }
 
+        // Asignar eventos cuando el DOM esté listo
         document.addEventListener('DOMContentLoaded', () => {
             const btnValidar = document.getElementById('btn-validar');
             if (btnValidar) btnValidar.addEventListener('click', validarProgreso);

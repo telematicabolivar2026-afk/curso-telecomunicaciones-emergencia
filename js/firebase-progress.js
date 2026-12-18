@@ -9,16 +9,16 @@ const firebaseConfig = {
   appId: "1:945652084154:web:b8ace20d2c9df505bd0183"
 };
 
-// Importaciones modulares de Firebase (v10.12.2)
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// Importaciones modulares de Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // Inicializar Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // Variable global para identificar al estudiante
-let cedulaActual = localStorage.getItem('carnetEstudiante'); 
+let cedulaActual = localStorage.getItem('carnetEstudiante');
 
 // Funciones que usa el HTML
 function obtenerCarnet() {
@@ -33,7 +33,7 @@ function guardarCarnet(cedula) {
 // Función para guardar/actualizar el progreso en la nube
 async function guardarModuloCompletado(numeroModulo) {
     if (!cedulaActual) return;
-    
+
     try {
         const docRef = doc(db, "progresos", cedulaActual);
         const docSnap = await getDoc(docRef);
@@ -59,11 +59,11 @@ async function guardarModuloCompletado(numeroModulo) {
 // Función para leer el progreso del estudiante (usada en la portada)
 async function leerProgreso() {
     if (!cedulaActual) return null;
-    
+
     try {
         const docRef = doc(db, "progresos", cedulaActual);
         const docSnap = await getDoc(docRef);
-        
+
         if (docSnap.exists()) {
             return docSnap.data();
         } else {
@@ -95,7 +95,7 @@ async function leerProgresoPorCedula(cedula) {
     try {
         const docRef = doc(db, "progresos", cedula);
         const docSnap = await getDoc(docRef);
-        
+
         if (docSnap.exists()) {
             return docSnap.data();
         } else {
@@ -107,6 +107,60 @@ async function leerProgresoPorCedula(cedula) {
     }
 }
 
+// ==========================================
+// GUARDAR APROBACIÓN DEL EXAMEN FINAL
+// ==========================================
+async function guardarExamenFinalAprobado(cedula, nota) {
+    if (!cedula) return;
+    try {
+        const docRef = doc(db, "progresos", cedula);
+        const docSnap = await getDoc(docRef);
+        const datos = {
+            examenFinal: true,
+            notaExamenFinal: nota,
+            ultimaActualizacion: new Date()
+        };
+        if (docSnap.exists()) {
+            await updateDoc(docRef, datos);
+        } else {
+            await setDoc(docRef, { cedula: cedula, ...datos });
+        }
+        console.log("Examen final guardado en Firebase.");
+    } catch (error) {
+        console.error("Error guardando examen final:", error);
+    }
+}
+
+// ==========================================
+// GUARDAR DATOS PERSONALES DEL ESTUDIANTE
+// ==========================================
+async function guardarDatosEstudiante(cedula, datos) {
+    if (!cedula) return;
+    try {
+        const docRef = doc(db, "progresos", cedula);
+        const docSnap = await getDoc(docRef);
+        const datosPersonales = {
+            nombre: datos.nombre || '',
+            email: datos.email || '',
+            tipoDoc: datos.tipoDoc || 'C.C.',
+            numDoc: datos.numDoc || cedula,
+            carnet: datos.carnet || 'N/A',
+            indicativo: datos.indicativo || 'No aplica',
+            depto: datos.depto || '',
+            municipio: datos.municipio || '',
+            ultimaActualizacion: new Date()
+        };
+        if (docSnap.exists()) {
+            await updateDoc(docRef, datosPersonales);
+        } else {
+            await setDoc(docRef, { cedula: cedula, ...datosPersonales });
+        }
+        console.log("Datos personales guardados en Firebase.");
+    } catch (error) {
+        console.error("Error guardando datos personales:", error);
+    }
+}
+
 // Hacemos que estas funciones sean accesibles desde el HTML
 window.obtenerCarnet = obtenerCarnet;
 window.guardarCarnet = guardarCarnet;
@@ -114,6 +168,8 @@ window.leerProgreso = leerProgreso;
 window.contarModulosCompletados = contarModulosCompletados;
 window.guardarModuloCompletado = guardarModuloCompletado;
 window.leerProgresoPorCedula = leerProgresoPorCedula;
+window.guardarExamenFinalAprobado = guardarExamenFinalAprobado;
+window.guardarDatosEstudiante = guardarDatosEstudiante;
 
 // ==========================================
 // FUNCIÓN TEMPORAL PARA FORZAR PROGRESO (SOLO PRUEBAS)
@@ -124,8 +180,8 @@ async function forzarProgresoPrueba() {
         const docRef = doc(db, "progresos", cedula);
         await setDoc(docRef, {
             cedula: cedula,
-            modulo1: true, modulo2: true, modulo3: true, modulo4: true, 
-            modulo5: true, modulo6: true, modulo7: true, modulo8: true, 
+            modulo1: true, modulo2: true, modulo3: true, modulo4: true,
+            modulo5: true, modulo6: true, modulo7: true, modulo8: true,
             modulo9: true, modulo10: true, modulo11: true,
             ultimaActualizacion: new Date()
         });
@@ -137,5 +193,4 @@ async function forzarProgresoPrueba() {
     }
 }
 
-// ¡ESTA ES LA LÍNEA MÁGICA QUE FALTABA!
 window.forzarProgresoPrueba = forzarProgresoPrueba;

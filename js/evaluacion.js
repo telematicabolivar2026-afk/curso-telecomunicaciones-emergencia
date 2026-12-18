@@ -1,6 +1,4 @@
-// Motor de evaluación embebida con trazabilidad local
-// Reutilizable para todos los módulos del curso
-
+// Motor de evaluación embebida con trazabilidad local + Firebase y diseño tipo tarjeta
 const EvaluacionModulo = (function () {
     let config = null;
     let intentosKey = '';
@@ -30,9 +28,9 @@ const EvaluacionModulo = (function () {
         let html = '';
         config.preguntas.forEach(function (p, idx) {
             html += '<div class="pregunta" data-id="' + p.id + '">';
-            html += '<p>' + (idx + 1) + '. ' + p.enunciado + '</p>';
+            html += '<p class="enunciado">' + (idx + 1) + '. ' + p.enunciado + '</p>';
             p.opciones.forEach(function (op) {
-                html += '<label><input type="radio" name="' + p.id + '" value="' + op.valor + '"> ' + op.texto + '</label>';
+                html += '<label class="opcion"><input type="radio" name="' + p.id + '" value="' + op.valor + '"><span>' + op.texto + '</span></label>';
             });
             html += '</div>';
         });
@@ -85,17 +83,58 @@ const EvaluacionModulo = (function () {
 
         guardarIntento(intento);
 
+        // 🔥 Guardar en Firebase para que avance "Tu progreso"
+        if (aprobado) {
+            let cedula = localStorage.getItem('carnetEstudiante');
+            if (!cedula) {
+                const datos = JSON.parse(localStorage.getItem('datos_estudiante_curso') || '{}');
+                if (datos.numDoc) {
+                    cedula = datos.numDoc;
+                    localStorage.setItem('carnetEstudiante', cedula);
+                }
+            }
+            if (cedula && typeof window.guardarModuloCompletado === 'function') {
+                window.guardarModuloCompletado(config.modulo);
+            }
+        }
+
+        // Mostrar resultado con diseño y marcar respuestas
         resultadoDiv.className = 'resultado ' + (aprobado ? 'aprobado' : 'reprobado');
         resultadoDiv.innerHTML =
             (aprobado ? '✅ Aprobado' : '❌ No aprobado') +
             ' — Nota: ' + nota + '/100 (' + correctas + ' de ' + total + ' correctas)';
+
+        // Marcar cada pregunta como correcta o incorrecta visualmente
+        form.querySelectorAll('.pregunta').forEach(function (divP) {
+            const id = divP.getAttribute('data-id');
+            const seleccionada = divP.querySelector('input:checked');
+            divP.classList.remove('correcta', 'incorrecta');
+            if (seleccionada) {
+                if (seleccionada.value === config.respuestasCorrectas[id]) {
+                    divP.classList.add('correcta');
+                } else {
+                    divP.classList.add('incorrecta');
+                }
+            }
+            // Bloquear cambios luego de calificar
+            divP.querySelectorAll('input').forEach(function (inp) { inp.disabled = true; });
+        });
+
+        // Deshabilitar botón de calificar
+        const btn = document.getElementById(config.botonCalificar);
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Evaluación calificada';
+        }
 
         const intentos = obtenerIntentos();
         trazabilidadDiv.className = 'trazabilidad visible';
         trazabilidadDiv.innerHTML =
             '<p><strong>Trazabilidad registrada:</strong> ' + intentos.length +
             ' intento(s). Último ID: <code>' + intento.idSesion + '</code> — ' + intento.fechaLocal + '</p>' +
-            '<p>Para exportar: <code>localStorage.getItem("' + intentosKey + '")</code></p>';
+            (aprobado
+                ? '<p style="color:#2e7d32; font-weight:bold;">✔ Módulo marcado como completado en tu progreso.</p>'
+                : '<p style="color:#b30000;">Puedes intentarlo de nuevo recargando la página.</p>');
 
         if (typeof config.onIntentoGuardado === 'function') {
             config.onIntentoGuardado(intento);

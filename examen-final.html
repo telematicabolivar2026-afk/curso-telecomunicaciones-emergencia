@@ -324,4 +324,161 @@
             const barra = document.getElementById('barra-tiempo');
             intervalo = setInterval(() => {
                 const minutos = Math.floor(tiempoRestante / 60);
-                const segundos = tiempoRestante %
+                const segundos = tiempoRestante % 60;
+                display.textContent = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+                if (tiempoRestante <= 300) barra.classList.add('alerta-tiempo');
+                if (tiempoRestante <= 0) {
+                    clearInterval(intervalo);
+                    finalizarExamen(true);
+                } else {
+                    tiempoRestante--;
+                }
+            }, 1000);
+        }
+
+        function finalizarExamen(porTiempo = false) {
+            if (!porTiempo) {
+                const sinResponder = preguntas.length - Object.keys(respuestasUsuario).length;
+                let msg = "¿Estás seguro de entregar el examen ahora?";
+                if (sinResponder > 0) msg += `\n\nTienes ${sinResponder} pregunta(s) sin responder.`;
+                if (!confirm(msg)) return;
+            }
+
+            clearInterval(intervalo);
+            document.getElementById('pantalla-examen').style.display = 'none';
+            document.getElementById('pantalla-resultados').style.display = 'block';
+
+            let aciertos = 0;
+            preguntas.forEach((pregunta, index) => {
+                if (respuestasUsuario[index] === pregunta.c) aciertos++;
+            });
+
+            const porcentaje = Math.round((aciertos / preguntas.length) * 100);
+            notaFinal = porcentaje;
+            aprobadoFinal = porcentaje >= 70;
+
+            const titulo = document.getElementById('titulo-resultado');
+            const mensaje = document.getElementById('mensaje-resultado');
+            const puntaje = document.getElementById('puntaje-resultado');
+            const btnReintentar = document.getElementById('btn-reintentar');
+            const cajaTrazabilidad = document.getElementById('caja-trazabilidad');
+            const pantallaDatos = document.getElementById('pantalla-datos');
+
+            puntaje.textContent = `Acertaste ${aciertos} de ${preguntas.length} preguntas (${porcentaje}%)`;
+
+            const ahora = new Date();
+            const intento = {
+                idSesion: 'FINAL-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+                cedula: cedulaValidada,
+                fecha: ahora.toISOString(),
+                fechaLocal: ahora.toLocaleString('es-CO'),
+                respuestas: respuestasUsuario,
+                correctas: aciertos,
+                total: preguntas.length,
+                nota: porcentaje,
+                aprobado: aprobadoFinal,
+                entregaAutomatica: !!porTiempo
+            };
+
+            const claveFinal = 'evaluacion_examen_final_trazabilidad';
+            let intentos = [];
+            try { intentos = JSON.parse(localStorage.getItem(claveFinal) || '[]'); } catch (e) {}
+            intentos.push(intento);
+            localStorage.setItem(claveFinal, JSON.stringify(intentos));
+
+            cajaTrazabilidad.style.display = 'block';
+            cajaTrazabilidad.innerHTML = `
+                <p><strong>✅ Trazabilidad registrada:</strong> ${intentos.length} intento(s) del examen final.</p>
+                <p><strong>ID de sesión:</strong> <code>${intento.idSesion}</code></p>
+                <p><strong>Fecha:</strong> ${intento.fechaLocal}</p>
+                <p><strong>Entrega automática por tiempo:</strong> ${porTiempo ? 'Sí' : 'No'}</p>
+            `;
+
+            if (aprobadoFinal) {
+                titulo.textContent = "🎉 ¡Felicidades, has aprobado!";
+                titulo.style.color = "var(--verde)";
+                mensaje.textContent = "Para recibir tu certificado, completa tus datos personales. Se generará automáticamente y se enviará a tu correo.";
+                btnReintentar.style.display = 'none';
+                pantallaDatos.style.display = 'block';
+                document.getElementById('numDocEst').value = cedulaValidada;
+            } else {
+                titulo.textContent = "😔 No has alcanzado el puntaje mínimo";
+                titulo.style.color = "var(--rojo-cr)";
+                mensaje.textContent = "No claudiques. Repasa los módulos y vuelve a intentarlo. ¡Estás muy cerca!";
+                btnReintentar.style.display = 'inline-block';
+                pantallaDatos.style.display = 'none';
+            }
+        }
+
+        async function enviarDatosYCertificado() {
+            const btn = document.getElementById('btn-enviar-datos');
+            const msg = document.getElementById('mensaje-envio');
+
+            const nombre = document.getElementById('nombreEst').value.trim();
+            const email = document.getElementById('emailEst').value.trim();
+            const tipoDoc = document.getElementById('tipoDocEst').value;
+            const numDoc = document.getElementById('numDocEst').value.trim();
+            const vinculo = document.getElementById('vinculoEst').value;
+            const otro = document.getElementById('otroEst').value.trim();
+            const carnet = document.getElementById('carnetEst').value.trim() || 'N/A';
+            const indicativo = document.getElementById('indicativoEst').value.trim() || 'No aplica';
+            const depto = document.getElementById('deptoEst').value.trim();
+            const municipio = document.getElementById('municipioEst').value.trim();
+
+            if (!nombre || !email || !numDoc || !depto || !municipio) {
+                msg.style.color = 'var(--rojo-cr)';
+                msg.textContent = '⚠️ Por favor completa todos los campos obligatorios (*).';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando datos...';
+            msg.style.color = '#333';
+            msg.textContent = '⏳ Enviando tus datos para generar el certificado...';
+
+            const datos = { nombre, email, tipoDoc, numDoc, vinculo, otro, carnet, indicativo, depto, municipio };
+
+            localStorage.setItem('datos_estudiante_curso', JSON.stringify(datos));
+            localStorage.setItem('carnetEstudiante', numDoc);
+
+            if (typeof window.guardarDatosEstudiante === 'function') {
+                try {
+                    await window.guardarDatosEstudiante(numDoc, datos);
+                } catch (e) { console.warn('No se pudo guardar en Firebase:', e); }
+            }
+
+            if (URL_WEB_APP_APPS_SCRIPT && URL_WEB_APP_APPS_SCRIPT !== "PEGA_AQUI_LA_URL_DE_TU_WEB_APP") {
+                const payload = { ...datos, nota: notaFinal, aprobado: true, cedula: numDoc };
+                try {
+                    await fetch(URL_WEB_APP_APPS_SCRIPT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    console.log('Datos enviados al Apps Script correctamente.');
+                } catch (err) {
+                    console.error('Error enviando datos al Apps Script:', err);
+                }
+            }
+
+            msg.style.color = 'var(--verde)';
+            msg.innerHTML = '✅ ¡Todo listo! Tus datos han sido enviados. En unos minutos recibirás tu certificado en tu correo electrónico <strong>' + email + '</strong>.';
+            btn.textContent = '🎓 Certificado en proceso...';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnValidar = document.getElementById('btn-validar');
+            if (btnValidar) btnValidar.addEventListener('click', validarProgreso);
+
+            const formExamen = document.getElementById('formulario-examen');
+            if (formExamen) {
+                formExamen.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    finalizarExamen(false);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

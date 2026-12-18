@@ -46,4 +46,77 @@
         .trazabilidad.visible { display: block; }
         .trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
         .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 10px; }
-        .btn { background: var(--rojo-cr); color: white; padding: 12px 25
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+    <script type="module" src="js/firebase-progress.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-logos"><img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana"></div>
+        <div class="header-titulo"><h1>Curso de Telecomunicaciones de Emergencia</h1><p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p></div>
+        <div class="header-logos"><img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar"></div>
+    </header>
+    <main class="contenedor">
+        <div class="contenido-prueba">
+            <h2>📝 Evaluación del Módulo 3: Trabajo con el Público</h2>
+            <p><strong>Calificación mínima para aprobar:</strong> 70/100</p>
+            <div class="caja-instrucciones"><h3>📋 Instrucciones</h3><ul>
+                <li>Lee atentamente cada pregunta antes de responder.</li>
+                <li>Debes responder todas las preguntas para poder calificar.</li>
+                <li>Al finalizar, verás tu nota y quedará registrada en tu trazabilidad.</li>
+                <li>Puedes repetir la evaluación si no apruebas.</li>
+            </ul></div>
+            <form id="form-evaluacion"></form>
+            <div style="text-align:center; margin-top:20px;"><button type="button" class="btn-calificar" id="btn-calificar">Calificar evaluación</button></div>
+            <div id="resultado-evaluacion" class="resultado"></div>
+            <div id="trazabilidad-evaluacion" class="trazabilidad"></div>
+            <div class="botones-nav">
+                <a href="modulo-3.html" class="btn btn-gris">⬅️ Volver al Módulo 3</a>
+                <a href="modulo-4.html" class="btn">Siguiente Módulo ➡️</a>
+            </div>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p><p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p></footer>
+    <script src="js/evaluacion.js"></script>
+    <script>
+        EvaluacionModulo.init({
+            modulo: 3, umbralAprobacion: 70,
+            contenedorPreguntas: 'form-evaluacion', botonCalificar: 'btn-calificar',
+            contenedorResultado: 'resultado-evaluacion', contenedorTrazabilidad: 'trazabilidad-evaluacion',
+            preguntas: [
+                { id: 'p1', enunciado: '¿Cuál es tu rol como radioaficionado ante una persona afectada que pide información?', opciones: [
+                    { valor: 'a', texto: 'Dar declaraciones oficiales y hacer promesas de ayuda.' },
+                    { valor: 'b', texto: 'Escuchar, contener y derivar la información a las autoridades o agencias correspondientes.' },
+                    { valor: 'c', texto: 'Ocultarle la información para no alterarla.' },
+                    { valor: 'd', texto: 'Actuar como vocero oficial de la Cruz Roja.' } ] },
+                { id: 'p2', enunciado: '¿Cómo debe manejarse la información sensible (nombres de víctimas, estados de salud)?', opciones: [
+                    { valor: 'a', texto: 'Se puede compartir con familiares que pregunten.' },
+                    { valor: 'b', texto: 'La confidencialidad es absoluta; nunca se comparte con personas ajenas a la emergencia.' },
+                    { valor: 'c', texto: 'Se publica en redes sociales para agilizar la ayuda.' },
+                    { valor: 'd', texto: 'Solo se comparte con otros radioaficionados.' } ] },
+                { id: 'p3', enunciado: 'Si el interlocutor está alterado o grita, ¿qué debes hacer para mantener una comunicación efectiva bajo presión?', opciones: [
+                    { valor: 'a', texto: 'Gritar más fuerte para que te escuche.' },
+                    { valor: 'b', texto: 'Bajar tu tono de voz y hablar despacio.' },
+                    { valor: 'c', texto: 'Colgar o cortar la comunicación.' },
+                    { valor: 'd', texto: 'Usar tecnicismos para demostrar autoridad.' } ] },
+                { id: 'p4', enunciado: 'Al tomar nota de una solicitud (nombres, direcciones, teléfonos), ¿qué práctica garantiza la precisión del mensaje?', opciones: [
+                    { valor: 'a', texto: 'Escribir rápido y no volver a revisar.' },
+                    { valor: 'b', texto: 'Repetir los datos al interlocutor para confirmar que no hay errores.' },
+                    { valor: 'c', texto: 'Confiar en la memoria y no tomar notas.' },
+                    { valor: 'd', texto: 'Resumir los datos a la mitad.' } ] },
+                { id: 'p5', enunciado: 'Si te enfrentas a una situación que te supera (una persona muy alterada o una consulta médica urgente), ¿qué debes hacer?', opciones: [
+                    { valor: 'a', texto: 'Intentar resolverla tú mismo aunque no seas profesional.' },
+                    { valor: 'b', texto: 'Pedir ayuda a los profesionales correspondientes y derivar a tiempo.' },
+                    { valor: 'c', texto: 'Ignorar a la persona.' },
+                    { valor: 'd', texto: 'Improvisar una respuesta médica.' } ] }
+            ],
+            respuestasCorrectas: { p1: 'b', p2: 'b', p3: 'b', p4: 'b', p5: 'b' }
+        });
+    </script>
+</body>
+</html>

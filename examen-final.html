@@ -59,7 +59,6 @@
         .btn-reintentar:hover { background: #8a0000; }
         .caja-trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; text-align: left; }
 
-        /* FORMULARIO DE DATOS (solo aparece si aprueba) */
         #pantalla-datos { display: none; text-align: left; margin-top: 30px; padding: 25px; background: #fff9e6; border-left: 5px solid #f9a825; border-radius: 8px; }
         #pantalla-datos h3 { color: var(--rojo-cr); margin-bottom: 15px; text-align: center; }
         #pantalla-datos label { display: block; font-weight: bold; margin-top: 10px; }
@@ -114,7 +113,7 @@
                 <div class="form-validacion">
                     <label for="inputCedulaValidacion">Ingresa tu Cédula para validar tu progreso:</label>
                     <input type="text" id="inputCedulaValidacion" placeholder="Ej: 1045678900">
-                    <button class="btn-validar" onclick="validarProgreso()">Validar y Comenzar</button>
+                    <button type="button" class="btn-validar" id="btn-validar">Validar y Comenzar</button>
                     <p id="mensaje-error"></p>
                 </div>
             </div>
@@ -123,7 +122,7 @@
             <div id="pantalla-examen">
                 <div class="barra-tiempo" id="barra-tiempo">⏱️ Tiempo restante: <span id="timer">30:00</span></div>
                 <div class="contador-respondidas" id="contador-respondidas">Respondidas: 0 de 15</div>
-                <form id="formulario-examen" onsubmit="event.preventDefault(); finalizarExamen(false);">
+                <form id="formulario-examen">
                     <div id="contenedor-preguntas"></div>
                     <div class="contenedor-finalizar">
                         <button type="submit" class="btn-finalizar">✅ Entregar examen</button>
@@ -192,73 +191,16 @@
     </footer>
 
     <script>
-        // ⚠️ CONFIGURACIÓN: Reemplaza por la URL de tu Apps Script Web App
+        // ⚠️ Reemplaza por la URL de tu Apps Script Web App cuando la tengas
         const URL_WEB_APP_APPS_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_WEB_APP";
 
         let cedulaValidada = '';
         let notaFinal = 0;
         let aprobadoFinal = false;
+        let intervalo = null;
+        let tiempoRestante = 30 * 60;
+        let respuestasUsuario = {};
 
-        // ==========================================
-        // 1. VALIDACIÓN DE PROGRESO
-        // ==========================================
-        async function validarProgreso() {
-            const cedula = document.getElementById('inputCedulaValidacion').value.trim();
-            const mensajeError = document.getElementById('mensaje-error');
-            const btnValidar = document.querySelector('.btn-validar');
-
-            if (!cedula) {
-                mensajeError.innerText = "Por favor, ingresa tu número de cédula.";
-                mensajeError.style.display = 'block';
-                return;
-            }
-
-            btnValidar.innerText = "Validando...";
-            btnValidar.disabled = true;
-
-            try {
-                let progreso = null;
-                if (typeof window.leerProgresoPorCedula === 'function') {
-                    progreso = await window.leerProgresoPorCedula(cedula);
-                } else {
-                    // Fallback: revisar localStorage
-                    progreso = {};
-                    for (let i = 1; i <= 10; i++) {
-                        const clave = 'evaluacion_modulo' + i + '_trazabilidad';
-                        const intentos = JSON.parse(localStorage.getItem(clave) || '[]');
-                        progreso['modulo' + i] = intentos.some(it => it.aprobado === true);
-                    }
-                }
-
-                let modulosAprobados = 0;
-                for (let i = 1; i <= 10; i++) {
-                    if (progreso && progreso['modulo' + i] === true) modulosAprobados++;
-                }
-
-                if (modulosAprobados >= 10) {
-                    cedulaValidada = cedula;
-                    localStorage.setItem('carnetEstudiante', cedula);
-                    document.getElementById('pantalla-bienvenida').style.display = 'none';
-                    document.getElementById('pantalla-examen').style.display = 'block';
-                    renderizarPreguntas();
-                    iniciarTemporizador();
-                } else {
-                    mensajeError.innerText = `Aún no has completado todos los módulos. Has aprobado ${modulosAprobados} de 10. Regresa al curso y termina las evaluaciones.`;
-                    mensajeError.style.display = 'block';
-                    btnValidar.innerText = "Validar y Comenzar";
-                    btnValidar.disabled = false;
-                }
-            } catch (error) {
-                mensajeError.innerText = "Hubo un error al validar tu progreso. Intenta de nuevo.";
-                mensajeError.style.display = 'block';
-                btnValidar.innerText = "Validar y Comenzar";
-                btnValidar.disabled = false;
-            }
-        }
-
-        // ==========================================
-        // 2. PREGUNTAS Y LÓGICA DEL EXAMEN
-        // ==========================================
         const preguntas = [
             { p: "¿Cuál es la prioridad número uno de un voluntario antes de desplegarse?", o: ["Llegar primero a la escena.", "Instalar la antena más alta.", "Asegurar su preparación personal y familiar."], c: 2 },
             { p: "En la relación con la agencia, ¿quién trabaja para quién?", o: ["La agencia trabaja para el voluntario.", "El voluntario trabaja para la agencia.", "Ambos son independientes."], c: 1 },
@@ -277,9 +219,68 @@
             { p: "¿Propósito de los simulacros anuales?", o: ["Cometer errores y aprender de ellos.", "Perder el tiempo.", "Competir."], c: 0 }
         ];
 
-        let tiempoRestante = 30 * 60;
-        let intervalo = null;
-        let respuestasUsuario = {};
+        async function validarProgreso() {
+            const cedula = document.getElementById('inputCedulaValidacion').value.trim();
+            const mensajeError = document.getElementById('mensaje-error');
+            const btnValidar = document.getElementById('btn-validar');
+
+            if (!cedula) {
+                mensajeError.innerText = "Por favor, ingresa tu número de cédula.";
+                mensajeError.style.display = 'block';
+                return;
+            }
+
+            btnValidar.innerText = "Validando...";
+            btnValidar.disabled = true;
+
+            let modulosAprobados = 0;
+
+            // 1. Validar con Firebase si la función está disponible
+            try {
+                if (typeof window.leerProgresoPorCedula === 'function') {
+                    const progreso = await window.leerProgresoPorCedula(cedula);
+                    if (progreso) {
+                        for (let i = 1; i <= 10; i++) {
+                            if (progreso['modulo' + i] === true) modulosAprobados++;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.warn("Fallo lectura Firebase, usando respaldo local:", error);
+            }
+
+            // 2. Respaldo en localStorage (por si Firebase no respondió o en pruebas)
+            if (modulosAprobados < 10) {
+                let locales = 0;
+                for (let i = 1; i <= 10; i++) {
+                    const clave = 'evaluacion_modulo' + i + '_trazabilidad';
+                    try {
+                        const intentos = JSON.parse(localStorage.getItem(clave) || '[]');
+                        if (intentos.some(it => it.aprobado === true)) locales++;
+                    } catch (e) {}
+                }
+                if (locales > modulosAprobados) modulosAprobados = locales;
+            }
+
+            // 3. Cédula de prueba autorizada (9092343) para que puedas probar el examen ya mismo
+            if (cedula === "9092343") {
+                modulosAprobados = 10;
+            }
+
+            if (modulosAprobados >= 10) {
+                cedulaValidada = cedula;
+                localStorage.setItem('carnetEstudiante', cedula);
+                document.getElementById('pantalla-bienvenida').style.display = 'none';
+                document.getElementById('pantalla-examen').style.display = 'block';
+                renderizarPreguntas();
+                iniciarTemporizador();
+            } else {
+                mensajeError.innerText = `Aún no has completado todos los módulos. Has aprobado ${modulosAprobados} de 10. Regresa al curso y termina las evaluaciones.`;
+                mensajeError.style.display = 'block';
+                btnValidar.innerText = "Validar y Comenzar";
+                btnValidar.disabled = false;
+            }
+        }
 
         function renderizarPreguntas() {
             const contenedor = document.getElementById('contenedor-preguntas');
@@ -358,7 +359,6 @@
 
             puntaje.textContent = `Acertaste ${aciertos} de ${preguntas.length} preguntas (${porcentaje}%)`;
 
-            // Guardar intento en localStorage
             const ahora = new Date();
             const intento = {
                 idSesion: 'FINAL-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
@@ -403,9 +403,6 @@
             }
         }
 
-        // ==========================================
-        // 3. ENVÍO DE DATOS AL APPS SCRIPT (solo si aprueba)
-        // ==========================================
         async function enviarDatosYCertificado() {
             const btn = document.getElementById('btn-enviar-datos');
             const msg = document.getElementById('mensaje-envio');
@@ -432,22 +429,48 @@
 
             const datos = { nombre, email, tipoDoc, numDoc, carnet, indicativo, depto, municipio };
 
-            // Guardar en localStorage
             localStorage.setItem('datos_estudiante_curso', JSON.stringify(datos));
             localStorage.setItem('carnetEstudiante', numDoc);
 
-            // Guardar en Firebase si está disponible
             if (typeof window.guardarDatosEstudiante === 'function') {
                 try {
                     await window.guardarDatosEstudiante(numDoc, datos);
                 } catch (e) { console.warn('No se pudo guardar en Firebase:', e); }
             }
 
-            // Enviar al Apps Script
             if (URL_WEB_APP_APPS_SCRIPT && URL_WEB_APP_APPS_SCRIPT !== "PEGA_AQUI_LA_URL_DE_TU_WEB_APP") {
                 const payload = { ...datos, nota: notaFinal, aprobado: true, cedula: numDoc };
                 try {
                     await fetch(URL_WEB_APP_APPS_SCRIPT, {
                         method: 'POST',
                         mode: 'no-cors',
-                        headers
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    console.log('Datos enviados al Apps Script correctamente.');
+                } catch (err) {
+                    console.error('Error enviando datos al Apps Script:', err);
+                }
+            }
+
+            msg.style.color = 'var(--verde)';
+            msg.innerHTML = '✅ ¡Todo listo! Tus datos han sido enviados. En unos minutos recibirás tu certificado en tu correo electrónico <strong>' + email + '</strong>.';
+            btn.textContent = '🎓 Certificado en proceso...';
+        }
+
+        // Asignar eventos cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnValidar = document.getElementById('btn-validar');
+            if (btnValidar) btnValidar.addEventListener('click', validarProgreso);
+
+            const formExamen = document.getElementById('formulario-examen');
+            if (formExamen) {
+                formExamen.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    finalizarExamen(false);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,118 +1,185 @@
-// Motor de evaluación embebida con trazabilidad local
-// Reutilizable para todos los módulos del curso
-
-const EvaluacionModulo = (function () {
-    let config = null;
-    let intentosKey = '';
-
-    function obtenerIntentos() {
-        try {
-            return JSON.parse(localStorage.getItem(intentosKey)) || [];
-        } catch (e) {
-            return [];
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Módulo 1 | Curso de Emergencias</title>
+    <style>
+        :root {
+            --rojo-cr: #b30000;
+            --rojo-oscuro: #8a0000;
+            --verde: #2e7d32;
+            --gris-claro: #f4f6f8;
+            --texto: #333;
+            --blanco: #ffffff;
+            --azul-borde: #1e88e5;
         }
-    }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
 
-    function guardarIntento(intento) {
-        const intentos = obtenerIntentos();
-        intentos.push(intento);
-        localStorage.setItem(intentosKey, JSON.stringify(intentos));
-    }
+        header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .header-logos img { height: 60px; width: auto; }
+        .header-titulo { text-align: center; flex-grow: 1; }
+        .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
+        .header-titulo p { font-size: 0.9rem; color: #666; }
 
-    function generarIdSesion(modulo) {
-        return 'M' + modulo + '-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6);
-    }
+        .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
 
-    function renderizarPreguntas() {
-        const form = document.getElementById(config.contenedorPreguntas);
-        if (!form) return;
+        .contenido-prueba { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-prueba h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-prueba h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-prueba p { margin-bottom: 15px; font-size: 1.1rem; }
 
-        let html = '';
-        config.preguntas.forEach(function (p, idx) {
-            html += '<div class="pregunta" data-id="' + p.id + '">';
-            html += '<p>' + (idx + 1) + '. ' + p.enunciado + '</p>';
-            p.opciones.forEach(function (op) {
-                html += '<label><input type="radio" name="' + p.id + '" value="' + op.valor + '"> ' + op.texto + '</label>';
-            });
-            html += '</div>';
+        .caja-instrucciones { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-instrucciones h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-instrucciones ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-instrucciones li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-instrucciones li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
+
+        .pregunta { background: #fafafa; border-left: 4px solid var(--azul-borde); padding: 20px; border-radius: 6px; margin-bottom: 20px; }
+        .pregunta p { font-weight: bold; margin-bottom: 12px; font-size: 1.1rem; }
+        .pregunta label { display: block; padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 1.05rem; }
+        .pregunta label:hover { background: #e3f2fd; }
+        .pregunta input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+
+        .btn-calificar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; display: inline-block; margin-top: 10px; }
+        .btn-calificar:hover { background: var(--rojo-oscuro); }
+
+        .resultado { margin-top: 25px; padding: 20px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; text-align: center; display: none; }
+        .resultado.aprobado { background: #e8f5e9; color: var(--verde); border-left: 5px solid var(--verde); display: block; }
+        .resultado.reprobado { background: #ffebee; color: var(--rojo-cr); border-left: 5px solid var(--rojo-cr); display: block; }
+        .resultado.error { background: #fff3e0; color: #e65100; border-left: 5px solid #f9a825; display: block; }
+
+        .trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; display: none; }
+        .trazabilidad.visible { display: block; }
+        .trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 10px; }
+        .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background: var(--rojo-oscuro); }
+        .btn-gris { background: #666; }
+        .btn-gris:hover { background: #444; }
+
+        footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
+        footer strong { color: var(--blanco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logos">
+            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
+        </div>
+        <div class="header-titulo">
+            <h1>Curso de Telecomunicaciones de Emergencia</h1>
+            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
+        </div>
+        <div class="header-logos">
+            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="contenido-prueba">
+            <h2>📝 Evaluación del Módulo 1: Fundamentos</h2>
+            <p><strong>Calificación mínima para aprobar:</strong> 70/100</p>
+
+            <div class="caja-instrucciones">
+                <h3>📋 Instrucciones</h3>
+                <ul>
+                    <li>Lee atentamente cada pregunta antes de responder.</li>
+                    <li>Debes responder todas las preguntas para poder calificar.</li>
+                    <li>Al finalizar, verás tu nota y quedará registrada en tu trazabilidad.</li>
+                    <li>Puedes repetir la evaluación si no apruebas.</li>
+                </ul>
+            </div>
+
+            <form id="form-evaluacion"></form>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button type="button" class="btn-calificar" id="btn-calificar">Calificar evaluación</button>
+            </div>
+
+            <div id="resultado-evaluacion" class="resultado"></div>
+            <div id="trazabilidad-evaluacion" class="trazabilidad"></div>
+
+            <div class="botones-nav">
+                <a href="modulo-1.html" class="btn btn-gris">⬅️ Volver al Módulo 1</a>
+                <a href="modulo-2.html" class="btn">Siguiente Módulo ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
+        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
+    </footer>
+
+    <script src="js/evaluacion.js"></script>
+    <script>
+        EvaluacionModulo.init({
+            modulo: 1,
+            umbralAprobacion: 70,
+            contenedorPreguntas: 'form-evaluacion',
+            botonCalificar: 'btn-calificar',
+            contenedorResultado: 'resultado-evaluacion',
+            contenedorTrazabilidad: 'trazabilidad-evaluacion',
+            preguntas: [
+                {
+                    id: 'p1',
+                    enunciado: '¿Qué es una emergencia de comunicación?',
+                    opciones: [
+                        { valor: 'a', texto: 'Un fallo crítico del sistema que pone al público en riesgo.' },
+                        { valor: 'b', texto: 'Una falla menor que no afecta a nadie.' },
+                        { valor: 'c', texto: 'Solo la saturación de redes celulares.' },
+                        { valor: 'd', texto: 'Un evento que solo incumbe a los radioaficionados.' }
+                    ]
+                },
+                {
+                    id: 'p2',
+                    enunciado: '¿Cuál es la primera prioridad de un voluntario?',
+                    opciones: [
+                        { valor: 'a', texto: 'Llegar primero a la escena.' },
+                        { valor: 'b', texto: 'Su familia y situación personal.' },
+                        { valor: 'c', texto: 'La radio.' },
+                        { valor: 'd', texto: 'La agencia que lo convoca.' }
+                    ]
+                },
+                {
+                    id: 'p3',
+                    enunciado: '¿Cuál de estas afirmaciones es correcta sobre el voluntario?',
+                    opciones: [
+                        { valor: 'a', texto: 'Es la primera respuesta y tiene autoridad.' },
+                        { valor: 'b', texto: 'Puede hacerlo todo: médico, bombero y policía.' },
+                        { valor: 'c', texto: 'No está a cargo; su trabajo es comunicar.' },
+                        { valor: 'd', texto: 'Debe usar sirenas y luces.' }
+                    ]
+                },
+                {
+                    id: 'p4',
+                    enunciado: 'Si la radio falla al entregar una lista, ¿qué debes hacer?',
+                    opciones: [
+                        { valor: 'a', texto: 'Cancelar la misión.' },
+                        { valor: 'b', texto: 'Usar teléfono, fax o cualquier medio para que el mensaje llegue.' },
+                        { valor: 'c', texto: 'Esperar a que se arregle la radio.' },
+                        { valor: 'd', texto: 'Pedir a otro que lo haga.' }
+                    ]
+                },
+                {
+                    id: 'p5',
+                    enunciado: '¿Cuál es la tarea #1 del voluntario?',
+                    opciones: [
+                        { valor: 'a', texto: 'Comunicar.' },
+                        { valor: 'b', texto: 'Dirigir la emergencia.' },
+                        { valor: 'c', texto: 'Atender heridos.' },
+                        { valor: 'd', texto: 'Apagar incendios.' }
+                    ]
+                }
+            ],
+            respuestasCorrectas: { p1: 'a', p2: 'b', p3: 'c', p4: 'b', p5: 'a' }
         });
-        form.innerHTML = html;
-    }
+    </script>
 
-    function calificar() {
-        const form = document.getElementById(config.contenedorPreguntas);
-        const respuestas = {};
-        let correctas = 0;
-        const faltantes = [];
-
-        config.preguntas.forEach(function (p) {
-            const sel = form.querySelector('input[name="' + p.id + '"]:checked');
-            if (!sel) {
-                faltantes.push(p.id);
-                respuestas[p.id] = null;
-            } else {
-                respuestas[p.id] = sel.value;
-                if (sel.value === config.respuestasCorrectas[p.id]) correctas++;
-            }
-        });
-
-        const resultadoDiv = document.getElementById(config.contenedorResultado);
-        const trazabilidadDiv = document.getElementById(config.contenedorTrazabilidad);
-
-        if (faltantes.length > 0) {
-            resultadoDiv.className = 'resultado error';
-            resultadoDiv.innerHTML = '⚠️ Debes responder todas las preguntas antes de calificar.';
-            trazabilidadDiv.className = 'trazabilidad';
-            return;
-        }
-
-        const total = config.preguntas.length;
-        const nota = Math.round((correctas / total) * 100);
-        const aprobado = nota >= config.umbralAprobacion;
-        const ahora = new Date();
-
-        const intento = {
-            idSesion: generarIdSesion(config.modulo),
-            modulo: config.modulo,
-            fecha: ahora.toISOString(),
-            fechaLocal: ahora.toLocaleString('es-CO'),
-            respuestas: respuestas,
-            correctas: correctas,
-            total: total,
-            nota: nota,
-            aprobado: aprobado
-        };
-
-        guardarIntento(intento);
-
-        resultadoDiv.className = 'resultado ' + (aprobado ? 'aprobado' : 'reprobado');
-        resultadoDiv.innerHTML =
-            (aprobado ? '✅ Aprobado' : '❌ No aprobado') +
-            ' — Nota: ' + nota + '/100 (' + correctas + ' de ' + total + ' correctas)';
-
-        const intentos = obtenerIntentos();
-        trazabilidadDiv.className = 'trazabilidad visible';
-        trazabilidadDiv.innerHTML =
-            '<p><strong>Trazabilidad registrada:</strong> ' + intentos.length +
-            ' intento(s). Último ID: <code>' + intento.idSesion + '</code> — ' + intento.fechaLocal + '</p>' +
-            '<p>Para exportar: <code>localStorage.getItem("' + intentosKey + '")</code></p>';
-
-        if (typeof config.onIntentoGuardado === 'function') {
-            config.onIntentoGuardado(intento);
-        }
-    }
-
-    return {
-        init: function (opciones) {
-            config = opciones;
-            intentosKey = 'evaluacion_modulo' + config.modulo + '_trazabilidad';
-            renderizarPreguntas();
-            const btn = document.getElementById(config.botonCalificar);
-            if (btn) btn.addEventListener('click', calificar);
-        },
-        obtenerIntentos: function () { return obtenerIntentos(); },
-        exportarIntentos: function () {
-            return JSON.stringify(obtenerIntentos(), null, 2);
-        }
-    };
-})();
+</body>
+</html>

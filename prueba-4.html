@@ -5,181 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluación Módulo 4 | Curso de Emergencias</title>
     <style>
-        :root {
-            --rojo-cr: #b30000;
-            --rojo-oscuro: #8a0000;
-            --verde: #2e7d32;
-            --gris-claro: #f4f6f8;
-            --texto: #333;
-            --blanco: #ffffff;
-            --azul-borde: #1e88e5;
-        }
+        :root { --rojo-cr: #b30000; --rojo-oscuro: #8a0000; --verde: #2e7d32; --gris-claro: #f4f6f8; --texto: #333; --blanco: #ffffff; --azul-borde: #1e88e5; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
-
         header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
         .header-logos { display: flex; align-items: center; gap: 20px; }
         .header-logos img { height: 60px; width: auto; }
         .header-titulo { text-align: center; flex-grow: 1; }
         .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
         .header-titulo p { font-size: 0.9rem; color: #666; }
-
         .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-
         .contenido-prueba { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
         .contenido-prueba h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
         .contenido-prueba h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
         .contenido-prueba p { margin-bottom: 15px; font-size: 1.1rem; }
-
         .caja-instrucciones { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
         .caja-instrucciones h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
         .caja-instrucciones ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
         .caja-instrucciones li { position: relative; padding-left: 25px; margin-bottom: 8px; }
         .caja-instrucciones li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
-
-        .pregunta { background: #fafafa; border-left: 4px solid var(--azul-borde); padding: 20px; border-radius: 6px; margin-bottom: 20px; }
-        .pregunta p { font-weight: bold; margin-bottom: 12px; font-size: 1.1rem; }
-        .pregunta label { display: block; padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 1.05rem; }
-        .pregunta label:hover { background: #e3f2fd; }
-        .pregunta input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
-
+        .pregunta { background: #f8fbff; border-left: 5px solid var(--azul-borde); padding: 22px; border-radius: 8px; margin-bottom: 20px; transition: box-shadow 0.2s; }
+        .pregunta:hover { box-shadow: 0 4px 12px rgba(30,136,229,0.15); }
+        .pregunta .enunciado { font-weight: bold; color: #0d47a1; font-size: 1.15rem; margin-bottom: 14px; }
+        .pregunta label.opcion { display: flex; align-items: center; background: #ffffff; border: 2px solid #cfd8dc; padding: 14px 16px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; font-size: 1.05rem; }
+        .pregunta label.opcion:hover { border-color: var(--azul-borde); background: #e3f2fd; transform: translateX(3px); }
+        .pregunta label.opcion input[type="radio"] { margin-right: 12px; transform: scale(1.3); accent-color: var(--azul-borde); }
+        .pregunta label.opcion input[type="radio"]:checked + span { color: #0d47a1; font-weight: bold; }
+        .pregunta.correcta { border-left-color: var(--verde); background: #e8f5e9; }
+        .pregunta.incorrecta { border-left-color: var(--rojo-cr); background: #ffebee; }
+        .pregunta.correcta .enunciado::after { content: " ✔"; color: var(--verde); }
+        .pregunta.incorrecta .enunciado::after { content: " ✘"; color: var(--rojo-cr); }
         .btn-calificar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; display: inline-block; margin-top: 10px; }
         .btn-calificar:hover { background: var(--rojo-oscuro); }
-
+        .btn-calificar:disabled { background: #999; cursor: not-allowed; }
         .resultado { margin-top: 25px; padding: 20px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; text-align: center; display: none; }
         .resultado.aprobado { background: #e8f5e9; color: var(--verde); border-left: 5px solid var(--verde); display: block; }
         .resultado.reprobado { background: #ffebee; color: var(--rojo-cr); border-left: 5px solid var(--rojo-cr); display: block; }
         .resultado.error { background: #fff3e0; color: #e65100; border-left: 5px solid #f9a825; display: block; }
-
         .trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; display: none; }
         .trazabilidad.visible { display: block; }
         .trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
-
         .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 10px; }
         .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
         .btn:hover { background: var(--rojo-oscuro); }
         .btn-gris { background: #666; }
         .btn-gris:hover { background: #444; }
-
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
+    <script type="module" src="js/firebase-progress.js"></script>
 </head>
 <body>
-
     <header>
-        <div class="header-logos">
-            <img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana">
-        </div>
-        <div class="header-titulo">
-            <h1>Curso de Telecomunicaciones de Emergencia</h1>
-            <p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p>
-        </div>
-        <div class="header-logos">
-            <img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar">
-        </div>
+        <div class="header-logos"><img src="img/logo-cruz-roja.png" alt="Cruz Roja Colombiana"></div>
+        <div class="header-titulo"><h1>Curso de Telecomunicaciones de Emergencia</h1><p>Radioaficionados y Telemática Nivel II | Cruz Roja Colombiana Seccional Bolívar</p></div>
+        <div class="header-logos"><img src="img/logo-telematica.png" alt="Telemática Seccional Bolívar"></div>
     </header>
-
     <main class="contenedor">
         <div class="contenido-prueba">
             <h2>📝 Evaluación del Módulo 4: Teoría de Redes</h2>
             <p><strong>Calificación mínima para aprobar:</strong> 70/100</p>
-
-            <div class="caja-instrucciones">
-                <h3>📋 Instrucciones</h3>
-                <ul>
-                    <li>Lee atentamente cada pregunta antes de responder.</li>
-                    <li>Debes responder todas las preguntas para poder calificar.</li>
-                    <li>Al finalizar, verás tu nota y quedará registrada en tu trazabilidad.</li>
-                    <li>Puedes repetir la evaluación si no apruebas.</li>
-                </ul>
-            </div>
-
+            <div class="caja-instrucciones"><h3>📋 Instrucciones</h3><ul>
+                <li>Lee atentamente cada pregunta antes de responder.</li>
+                <li>Debes responder todas las preguntas para poder calificar.</li>
+                <li>Al finalizar, verás tu nota y quedará registrada en tu trazabilidad.</li>
+                <li>Puedes repetir la evaluación si no apruebas.</li>
+            </ul></div>
             <form id="form-evaluacion"></form>
-
-            <div style="text-align:center; margin-top:20px;">
-                <button type="button" class="btn-calificar" id="btn-calificar">Calificar evaluación</button>
-            </div>
-
+            <div style="text-align:center; margin-top:20px;"><button type="button" class="btn-calificar" id="btn-calificar">Calificar evaluación</button></div>
             <div id="resultado-evaluacion" class="resultado"></div>
             <div id="trazabilidad-evaluacion" class="trazabilidad"></div>
-
             <div class="botones-nav">
                 <a href="modulo-4.html" class="btn btn-gris">⬅️ Volver al Módulo 4</a>
                 <a href="modulo-5.html" class="btn">Siguiente Módulo ➡️</a>
             </div>
         </div>
     </main>
-
-    <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
-        <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
-    </footer>
-
+    <footer><p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p><p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p></footer>
     <script src="js/evaluacion.js"></script>
     <script>
         EvaluacionModulo.init({
-            modulo: 4,
-            umbralAprobacion: 70,
-            contenedorPreguntas: 'form-evaluacion',
-            botonCalificar: 'btn-calificar',
-            contenedorResultado: 'resultado-evaluacion',
-            contenedorTrazabilidad: 'trazabilidad-evaluacion',
+            modulo: 4, umbralAprobacion: 70,
+            contenedorPreguntas: 'form-evaluacion', botonCalificar: 'btn-calificar',
+            contenedorResultado: 'resultado-evaluacion', contenedorTrazabilidad: 'trazabilidad-evaluacion',
             preguntas: [
-                {
-                    id: 'p1',
-                    enunciado: '¿Cuál es la característica principal del tráfico en una red de emergencia?',
-                    opciones: [
-                        { valor: 'a', texto: 'Es una conversación casual entre radioaficionados.' },
-                        { valor: 'b', texto: 'Todo el tráfico debe estar directamente relacionado con la misión.' },
-                        { valor: 'c', texto: 'Se permite cualquier tema para mantener activa la frecuencia.' },
-                        { valor: 'd', texto: 'Solo se transmiten mensajes personales.' }
-                    ]
-                },
-                {
-                    id: 'p2',
-                    enunciado: '¿Cuál es la topología más común en emergencias formales y por qué?',
-                    opciones: [
-                        { valor: 'a', texto: 'Red Libre, porque es más rápida.' },
-                        { valor: 'b', texto: 'Red Dirigida, porque una Estación Control maneja el tráfico y evita el caos y las colisiones.' },
-                        { valor: 'c', texto: 'Red Mixta, porque no requiere controlador.' },
-                        { valor: 'd', texto: 'Ninguna, todas son iguales.' }
-                    ]
-                },
-                {
-                    id: 'p3',
-                    enunciado: '¿Qué función cumple una estación "Estafeta" (Relay) en una red?',
-                    opciones: [
-                        { valor: 'a', texto: 'Es el director de orquesta que asigna turnos.' },
-                        { valor: 'b', texto: 'Es una estación de campo que solo reporta a la ECR.' },
-                        { valor: 'c', texto: 'Se ubica en un punto intermedio para retransmitir mensajes entre dos estaciones que no se escuchan directamente.' },
-                        { valor: 'd', texto: 'Cierra la red al final de la emergencia.' }
-                    ]
-                },
-                {
-                    id: 'p4',
-                    enunciado: '¿Cuál es la función de la Estación Control (ECR)?',
-                    opciones: [
-                        { valor: 'a', texto: 'Controlar el flujo del tráfico, asignar turnos y mantener la disciplina en la frecuencia.' },
-                        { valor: 'b', texto: 'Retransmitir mensajes entre estaciones lejanas.' },
-                        { valor: 'c', texto: 'Monitorear las condiciones climáticas.' },
-                        { valor: 'd', texto: 'Revisar qué funcionó y qué se puede mejorar (debriefing).' }
-                    ]
-                },
-                {
-                    id: 'p5',
-                    enunciado: '¿Cuál es el orden correcto de las fases de una emergencia?',
-                    opciones: [
-                        { valor: 'a', texto: 'Activación → Vigilancia → Operaciones → Desmovilización → Debriefing.' },
-                        { valor: 'b', texto: 'Vigilancia/Advertencia → Activación → Operaciones → Desmovilización → Crítica posterior (Debriefing).' },
-                        { valor: 'c', texto: 'Operaciones → Activación → Vigilancia → Debriefing → Desmovilización.' },
-                        { valor: 'd', texto: 'Desmovilización → Operaciones → Activación → Vigilancia → Debriefing.' }
-                    ]
-                }
+                { id: 'p1', enunciado: '¿Cuál es la característica principal del tráfico en una red de emergencia?', opciones: [
+                    { valor: 'a', texto: 'Es una conversación casual entre radioaficionados.' },
+                    { valor: 'b', texto: 'Todo el tráfico debe estar directamente relacionado con la misión.' },
+                    { valor: 'c', texto: 'Se permite cualquier tema para mantener activa la frecuencia.' },
+                    { valor: 'd', texto: 'Solo se transmiten mensajes personales.' } ] },
+                { id: 'p2', enunciado: '¿Cuál es la topología más común en emergencias formales y por qué?', opciones: [
+                    { valor: 'a', texto: 'Red Libre, porque es más rápida.' },
+                    { valor: 'b', texto: 'Red Dirigida, porque una Estación Control maneja el tráfico y evita el caos y las colisiones.' },
+                    { valor: 'c', texto: 'Red Mixta, porque no requiere controlador.' },
+                    { valor: 'd', texto: 'Ninguna, todas son iguales.' } ] },
+                { id: 'p3', enunciado: '¿Qué función cumple una estación "Estafeta" (Relay) en una red?', opciones: [
+                    { valor: 'a', texto: 'Es el director de orquesta que asigna turnos.' },
+                    { valor: 'b', texto: 'Es una estación de campo que solo reporta a la ECR.' },
+                    { valor: 'c', texto: 'Se ubica en un punto intermedio para retransmitir mensajes entre dos estaciones que no se escuchan directamente.' },
+                    { valor: 'd', texto: 'Cierra la red al final de la emergencia.' } ] },
+                { id: 'p4', enunciado: '¿Cuál es la función de la Estación Control (ECR)?', opciones: [
+                    { valor: 'a', texto: 'Controlar el flujo del tráfico, asignar turnos y mantener la disciplina en la frecuencia.' },
+                    { valor: 'b', texto: 'Retransmitir mensajes entre estaciones lejanas.' },
+                    { valor: 'c', texto: 'Monitorear las condiciones climáticas.' },
+                    { valor: 'd', texto: 'Revisar qué funcionó y qué se puede mejorar (debriefing).' } ] },
+                { id: 'p5', enunciado: '¿Cuál es el orden correcto de las fases de una emergencia?', opciones: [
+                    { valor: 'a', texto: 'Activación → Vigilancia → Operaciones → Desmovilización → Debriefing.' },
+                    { valor: 'b', texto: 'Vigilancia/Advertencia → Activación → Operaciones → Desmovilización → Crítica posterior (Debriefing).' },
+                    { valor: 'c', texto: 'Operaciones → Activación → Vigilancia → Debriefing → Desmovilización.' },
+                    { valor: 'd', texto: 'Desmovilización → Operaciones → Activación → Vigilancia → Debriefing.' } ] }
             ],
             respuestasCorrectas: { p1: 'b', p2: 'b', p3: 'c', p4: 'a', p5: 'b' }
         });
     </script>
-
 </body>
 </html>

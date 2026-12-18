@@ -74,7 +74,6 @@
         .panel-registro .boton-cambiar { background: #666; font-size: 0.85rem; padding: 8px 15px; margin-left: 10px; }
         .panel-registro .boton-cambiar:hover { background: #444; }
 
-        /* Sección del instructor */
         .seccion-instructor { background: var(--blanco); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
         .seccion-instructor h3 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 10px; }
         .seccion-instructor p { font-size: 1.1rem; color: #555; }
@@ -89,7 +88,6 @@
     </style>
 
     <script type="module" src="js/firebase-progress.js"></script>
-
     <script data-goatcounter="https://telematicabolivar.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -228,7 +226,7 @@
                 <p>Formación continua y recursos adicionales.</p>
             </a>
 
-            <a href="examen-final.html" class="tarjeta-modulo tarjeta-examen" data-modulo="12">
+            <a href="examen-final.html" class="tarjeta-modulo tarjeta-examen" data-modulo="examenFinal">
                 <span class="check">✓</span>
                 <span class="numero">🏆</span>
                 <h3>Examen Final Integrador</h3>
@@ -249,7 +247,6 @@
             <p><strong>Pedro Ramos Herrán</strong></p>
             <p>Área de Telemática - Cruz Roja Colombiana Seccional Bolívar</p>
             <br>
-            <!-- ESTE ES EL NUEVO BOTÓN QUE LLEVA A LA BIOGRAFÍA -->
             <a href="instructor.html" class="btn" style="background-color: var(--rojo-cr); color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Conocer más sobre el Instructor</a>
         </section>
 
@@ -302,7 +299,25 @@
 
         async function actualizarProgreso() {
             const datos = await leerProgreso();
-            const completados = contarModulosCompletados(datos);
+            let completados = 0;
+
+            if (datos) {
+                // Contar módulos 1 a 11
+                for (let i = 1; i <= 11; i++) {
+                    if (datos['modulo' + i] === true) {
+                        completados++;
+                        const tarjeta = document.querySelector('[data-modulo="' + i + '"]');
+                        if (tarjeta) tarjeta.classList.add('completado');
+                    }
+                }
+                // Contar examen final
+                if (datos.examenFinal === true) {
+                    completados++;
+                    const tarjetaExamen = document.querySelector('[data-modulo="examenFinal"]');
+                    if (tarjetaExamen) tarjetaExamen.classList.add('completado');
+                }
+            }
+
             const total = 12; // 11 módulos + 1 examen final
             const porcentaje = Math.round((completados / total) * 100);
 
@@ -312,15 +327,6 @@
 
             document.getElementById('detalleProgreso').textContent =
                 completados + ' de ' + total + ' pasos completados';
-
-            if (datos) {
-                for (let i = 1; i <= total; i++) {
-                    if (datos['modulo' + i] === true) {
-                        const tarjeta = document.querySelector('[data-modulo="' + i + '"]');
-                        if (tarjeta) tarjeta.classList.add('completado');
-                    }
-                }
-            }
         }
     </script>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 2 - Relación con Agencias | Curso de Emergencias</title>
+    <title>Evaluación Módulo 2 | Curso de Emergencias</title>
     <style>
         :root {
             --rojo-cr: #b30000;
@@ -16,49 +16,51 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; background: var(--gris-claro); color: var(--texto); line-height: 1.6; }
-        
+
         header { background: var(--blanco); padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 15px; }
         .header-logos { display: flex; align-items: center; gap: 20px; }
         .header-logos img { height: 60px; width: auto; }
         .header-titulo { text-align: center; flex-grow: 1; }
         .header-titulo h1 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 5px; }
         .header-titulo p { font-size: 0.9rem; color: #666; }
-        
+
         .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-        
-        .contenido-modulo { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
-        .contenido-modulo h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        .contenido-modulo h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
-        .contenido-modulo p { margin-bottom: 15px; font-size: 1.1rem; text-align: justify; }
-        .contenido-modulo ul { margin-bottom: 15px; padding-left: 40px; font-size: 1.1rem; }
-        .contenido-modulo li { margin-bottom: 8px; }
-        
-        .caja-objetivos { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
-        .caja-objetivos h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
-        .caja-objetivos ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
-        .caja-objetivos li { position: relative; padding-left: 25px; margin-bottom: 8px; }
-        .caja-objetivos li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
-        .reproductor-audio { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 30px; border-left: 5px solid var(--azul-borde); text-align: center; }
-        .reproductor-audio h4 { color: #0d47a1; margin-bottom: 15px; font-size: 1.1rem; }
-        .reproductor-audio audio { width: 100%; max-width: 600px; outline: none; }
+        .contenido-prueba { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); margin-bottom: 30px; }
+        .contenido-prueba h2 { color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .contenido-prueba h3 { color: var(--rojo-cr); font-size: 1.4rem; margin: 25px 0 15px 0; }
+        .contenido-prueba p { margin-bottom: 15px; font-size: 1.1rem; }
 
-        .seccion-practica { background: #e3f2fd; padding: 30px; border-radius: 8px; margin-top: 40px; border-left: 5px solid var(--azul-borde); text-align: center; }
-        .seccion-practica h3 { color: #0d47a1; margin-top: 0; font-size: 1.4rem; }
-        .btn-practica { background: var(--azul-borde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
-        .btn-practica:hover { background: #1565c0; }
+        .caja-instrucciones { background: #fff9e6; padding: 20px; border-radius: 8px; border-left: 5px solid #f9a825; margin-bottom: 30px; }
+        .caja-instrucciones h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.2rem; }
+        .caja-instrucciones ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .caja-instrucciones li { position: relative; padding-left: 25px; margin-bottom: 8px; }
+        .caja-instrucciones li::before { content: "✔"; position: absolute; left: 0; color: var(--verde); font-weight: bold; }
 
-        .seccion-evaluacion { background: #ffebee; padding: 30px; border-radius: 8px; margin-top: 30px; border-left: 5px solid var(--rojo-cr); text-align: center; }
-        .seccion-evaluacion h3 { color: var(--rojo-cr); margin-top: 0; font-size: 1.4rem; }
-        .btn-evaluacion { background: var(--rojo-cr); color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 15px; transition: background 0.3s; }
-        .btn-evaluacion:hover { background: var(--rojo-oscuro); }
+        .pregunta { background: #fafafa; border-left: 4px solid var(--azul-borde); padding: 20px; border-radius: 6px; margin-bottom: 20px; }
+        .pregunta p { font-weight: bold; margin-bottom: 12px; font-size: 1.1rem; }
+        .pregunta label { display: block; padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 1.05rem; }
+        .pregunta label:hover { background: #e3f2fd; }
+        .pregunta input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
 
-        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; }
+        .btn-calificar { background: var(--rojo-cr); color: white; padding: 15px 40px; border: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; display: inline-block; margin-top: 10px; }
+        .btn-calificar:hover { background: var(--rojo-oscuro); }
+
+        .resultado { margin-top: 25px; padding: 20px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; text-align: center; display: none; }
+        .resultado.aprobado { background: #e8f5e9; color: var(--verde); border-left: 5px solid var(--verde); display: block; }
+        .resultado.reprobado { background: #ffebee; color: var(--rojo-cr); border-left: 5px solid var(--rojo-cr); display: block; }
+        .resultado.error { background: #fff3e0; color: #e65100; border-left: 5px solid #f9a825; display: block; }
+
+        .trazabilidad { margin-top: 20px; padding: 15px; background: #f4f6f8; border-radius: 6px; font-size: 0.9rem; color: #555; display: none; }
+        .trazabilidad.visible { display: block; }
+        .trazabilidad code { background: #e0e0e0; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+
+        .botones-nav { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 10px; }
         .btn { background: var(--rojo-cr); color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background 0.3s; display: inline-block; }
         .btn:hover { background: var(--rojo-oscuro); }
         .btn-gris { background: #666; }
         .btn-gris:hover { background: #444; }
-        
+
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
@@ -79,61 +81,31 @@
     </header>
 
     <main class="contenedor">
-        <div class="contenido-modulo">
-            <h2>Módulo 2: Relación con las Agencias y Organismos</h2>
-            <p><strong>Carga horaria estimada:</strong> 4 horas</p>
+        <div class="contenido-prueba">
+            <h2>📝 Evaluación del Módulo 2: Protocolos y Procedimientos</h2>
+            <p><strong>Calificación mínima para aprobar:</strong> 70/100</p>
 
-            <div class="caja-objetivos">
-                <h3>🎯 Objetivos del Módulo</h3>
+            <div class="caja-instrucciones">
+                <h3>📋 Instrucciones</h3>
                 <ul>
-                    <li>Comprender el rol del comunicador voluntario frente a las agencias profesionales.</li>
-                    <li>Identificar cómo nos ven los organismos de socorro y cómo mejorar esa percepción.</li>
-                    <li>Conocer los sistemas de radio gubernamentales y de agencias (repetidores, troncales).</li>
+                    <li>Lee atentamente cada pregunta antes de responder.</li>
+                    <li>Debes responder todas las preguntas para poder calificar.</li>
+                    <li>Al finalizar, verás tu nota y quedará registrada en tu trazabilidad.</li>
+                    <li>Puedes repetir la evaluación si no apruebas.</li>
                 </ul>
             </div>
 
-            <h3>1. ¿Quién trabaja para quién?</h3>
-            <p>La relación entre el comunicador voluntario y la agencia servida es clara: <strong>tú trabajas para ellos</strong>. No importa si eres parte de un grupo independiente de radioaficionados o de la fuerza voluntaria regular de la agencia; tu trabajo es satisfacer las necesidades de comunicación de la agencia. Cuando ofreces tus servicios, implícitamente aceptas cumplir órdenes y peticiones razonables de tu "empleador".</p>
+            <form id="form-evaluacion"></form>
 
-            <h3>2. Cómo nos ven los profesionales</h3>
-            <p>Muchos profesionales (bomberos, policías, personal de emergencias) pueden ser reacios a trabajar con voluntarios si han tenido malas experiencias previas. Para cambiar esta percepción, debes demostrar <strong>profesionalismo</strong>: hacer el trabajo de manera eficiente, sin aspavientos, respetando la disciplina y sin ser parte del problema. La confianza se construye con el tiempo y con un desempeño maduro.</p>
-
-            <h3>3. Sistemas de radio gubernamentales y de agencias</h3>
-            <p>Las agencias de emergencia suelen tener sus propios sistemas de comunicación. Si te piden operar sus equipos, debes familiarizarte con ellos. Algunos de los sistemas más comunes son:</p>
-            <ul>
-                <li><strong>Repetidores comunitarios:</strong> Varios grupos de usuarios comparten un mismo repetidor utilizando diferentes tonos CTCSS. Es vital presionar el botón "monitor" antes de transmitir para escuchar si el canal está libre.</li>
-                <li><strong>Sistemas troncales:</strong> Utilizan varias estaciones repetidoras controladas por computadora. Asignan canales automáticamente a los usuarios. En emergencias, suelen sobrecargarse rápidamente.</li>
-                <li><strong>Sistemas telefónicos:</strong> Es posible que debas operar centrales telefónicas de las agencias. Aprende funciones básicas como transferir llamadas, poner en espera y usar el correo de voz.</li>
-                <li><strong>Teléfonos satelitales:</strong> Útiles cuando la infraestructura terrestre falla. Son costosos, por lo que las llamadas deben ser cortas y puntuales.</li>
-            </ul>
-
-            <h3>4. La actitud es todo</h3>
-            <p>La diferencia entre un voluntario útil y uno que se convierte en un estorbo es la <strong>actitud</strong>. Un comunicador de emergencia debe ser humilde, saber escuchar, no tomar decisiones que no le corresponden y estar siempre dispuesto a colaborar en lo que se le asigne.</p>
-
-            <hr style="margin: 30px 0; border: 1px solid #eee;">
-
-            <div class="reproductor-audio">
-                <h4>🎧 Escucha el resumen de este módulo</h4>
-                <audio controls>
-                    <source src="audio/audio-modulo2.mp3" type="audio/mpeg">
-                    Tu navegador no soporta la reproducción de audio.
-                </audio>
+            <div style="text-align:center; margin-top:20px;">
+                <button type="button" class="btn-calificar" id="btn-calificar">Calificar evaluación</button>
             </div>
 
-            <div class="seccion-practica">
-                <h3>🎮 Pon a prueba tus conocimientos</h3>
-                <p>Antes de presentar tu examen oficial, te invitamos a realizar una práctica interactiva. No tiene nota y puedes repetirla las veces que quieras.</p>
-                <a href="practica-2.html" class="btn-practica">Ir a la Práctica del Módulo 2</a>
-            </div>
-
-            <div class="seccion-evaluacion">
-                <h3>📝 Evaluación del Módulo (Calificable)</h3>
-                <p>Para completar este módulo y guardar tu progreso, debes realizar la siguiente evaluación. Esta sí registra tu nota.</p>
-                <a href="https://forms.gle/K5hVXDJyTaxayyQp6" class="btn-evaluacion" target="_blank">Ir a la Evaluación Oficial</a>
-            </div>
+            <div id="resultado-evaluacion" class="resultado"></div>
+            <div id="trazabilidad-evaluacion" class="trazabilidad"></div>
 
             <div class="botones-nav">
-                <a href="modulo-1.html" class="btn btn-gris">⬅️ Módulo Anterior</a>
+                <a href="modulo-2.html" class="btn btn-gris">⬅️ Volver al Módulo 2</a>
                 <a href="modulo-3.html" class="btn">Siguiente Módulo ➡️</a>
             </div>
         </div>
@@ -143,6 +115,71 @@
         <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones de Emergencia</p>
         <p>Basado en la Guía IARU Región 2 | Desarrollado por el Área de Telemática</p>
     </footer>
+
+    <script src="js/evaluacion.js"></script>
+    <script>
+        EvaluacionModulo.init({
+            modulo: 2,
+            umbralAprobacion: 70,
+            contenedorPreguntas: 'form-evaluacion',
+            botonCalificar: 'btn-calificar',
+            contenedorResultado: 'resultado-evaluacion',
+            contenedorTrazabilidad: 'trazabilidad-evaluacion',
+            preguntas: [
+                {
+                    id: 'p1',
+                    enunciado: '¿Qué organismo coordina las comunicaciones de emergencia en la Región 2 (Américas)?',
+                    opciones: [
+                        { valor: 'a', texto: 'La IARU (Unión Internacional de Radioaficionados).' },
+                        { valor: 'b', texto: 'La Cruz Roja Internacional.' },
+                        { valor: 'c', texto: 'La FCC estadounidense.' },
+                        { valor: 'd', texto: 'La ONU.' }
+                    ]
+                },
+                {
+                    id: 'p2',
+                    enunciado: '¿Cuál es el formulario estándar para transmitir mensajes formales en emergencias?',
+                    opciones: [
+                        { valor: 'a', texto: 'ICS-213 (General Message).' },
+                        { valor: 'b', texto: 'Código Morse.' },
+                        { valor: 'c', texto: 'Reporte de radio simple.' },
+                        { valor: 'd', texto: 'Llamada de socorro sin formato.' }
+                    ]
+                },
+                {
+                    id: 'p3',
+                    enunciado: '¿Para qué se utiliza el alfabeto fonético internacional?',
+                    opciones: [
+                        { valor: 'a', texto: 'Para acelerar la transmisión.' },
+                        { valor: 'b', texto: 'Para evitar confusiones por ruido o interferencia.' },
+                        { valor: 'c', texto: 'Para encriptar mensajes.' },
+                        { valor: 'd', texto: 'Para medir la frecuencia.' }
+                    ]
+                },
+                {
+                    id: 'p4',
+                    enunciado: '¿Qué significa el código de prioridad "Emergencia"?',
+                    opciones: [
+                        { valor: 'a', texto: 'Mensaje sin urgencia.' },
+                        { valor: 'b', texto: 'Tráfico urgente sin riesgo inmediato de vida.' },
+                        { valor: 'c', texto: 'Vida humana en peligro inminente.' },
+                        { valor: 'd', texto: 'Mensaje de rutina diaria.' }
+                    ]
+                },
+                {
+                    id: 'p5',
+                    enunciado: '¿Cuál es la regla básica de disciplina en el canal de emergencia?',
+                    opciones: [
+                        { valor: 'a', texto: 'Hablar primero y luego escuchar.' },
+                        { valor: 'b', texto: 'Mantener el canal libre, escuchar antes de hablar y respetar la jerarquía.' },
+                        { valor: 'c', texto: 'Transmitir música para mantener el canal activo.' },
+                        { valor: 'd', texto: 'Solo hablar en inglés.' }
+                    ]
+                }
+            ],
+            respuestasCorrectas: { p1: 'a', p2: 'a', p3: 'b', p4: 'c', p5: 'b' }
+        });
+    </script>
 
 </body>
 </html>

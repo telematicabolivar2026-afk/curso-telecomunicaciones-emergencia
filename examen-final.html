@@ -184,6 +184,10 @@
                     <label for="municipioEst">Municipio o Unidad Municipal *</label>
                     <input type="text" id="municipioEst" required>
 
+                    <!-- NUEVO CAMPO OBLIGATORIO: NÚMERO DE CONTACTO -->
+                    <label for="contactoEst">Número de Contacto (Teléfono/Celular) *</label>
+                    <input type="tel" id="contactoEst" placeholder="Ej: 3052321026" required>
+
                     <button type="button" class="btn-enviar-datos" id="btn-enviar-datos" onclick="enviarDatosYCertificado()">🎓 Generar mi Certificado</button>
                     <p id="mensaje-envio"></p>
                 </div>
@@ -201,7 +205,6 @@
     </footer>
 
     <script>
-        // URL de tu implementación de Apps Script ya integrada
         const URL_WEB_APP_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz-xSE_x_Mg8Pnlbwf4CVB6i885JJh1oB3mdc8So457gS_0dQshdol0tMGsQQjh6VLb/exec";
 
         let cedulaValidada = '';
@@ -427,8 +430,9 @@
             const indicativo = document.getElementById('indicativoEst').value.trim() || 'No aplica';
             const depto = document.getElementById('deptoEst').value.trim();
             const municipio = document.getElementById('municipioEst').value.trim();
+            const contacto = document.getElementById('contactoEst').value.trim();
 
-            if (!nombre || !email || !numDoc || !depto || !municipio) {
+            if (!nombre || !email || !numDoc || !depto || !municipio || !contacto) {
                 msg.style.color = 'var(--rojo-cr)';
                 msg.textContent = '⚠️ Por favor completa todos los campos obligatorios (*).';
                 return;
@@ -439,7 +443,7 @@
             msg.style.color = '#333';
             msg.textContent = '⏳ Enviando tus datos para generar el certificado...';
 
-            const datos = { nombre, email, tipoDoc, numDoc, vinculo, otro, carnet, indicativo, depto, municipio };
+            const datos = { nombre, email, tipoDoc, numDoc, vinculo, otro, carnet, indicativo, depto, municipio, contacto };
 
             localStorage.setItem('datos_estudiante_curso', JSON.stringify(datos));
             localStorage.setItem('carnetEstudiante', numDoc);
